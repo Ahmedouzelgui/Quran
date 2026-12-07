@@ -87,6 +87,47 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--text);widt
 .st-row.on{background:color-mix(in srgb,var(--green) 18%,var(--card));font-weight:700}
 .st-row small{color:var(--muted);margin-left:5px}
 
+/* ===== Profil-Icon im Header ===== */
+.actions {
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+#profileBtn {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  max-width: 42px;
+  min-height: 42px;
+  max-height: 42px;
+  flex: 0 0 42px;
+  padding: 2px;
+  overflow: hidden;
+  line-height: 1;
+  font-size: 20px;
+}
+
+#profileBtn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-pick {
+  overflow: hidden;
+}
+
+.avatar-pick img {
+  display: block;
+  width: 100%;
+  height: 72px;
+  object-fit: contain;
+}
+  
 </style>
 </head><body>
 <div id="profileScreen" class="overlay" hidden><div class="profiles"><h1>Wer lernt gerade?</h1><div id="profileGrid" class="profile-grid"></div><button id="manageProfiles" class="manage">Profile verwalten</button></div></div>
@@ -218,7 +259,7 @@ const SURAHS=`1|Al-Fātiḥa|الفاتحة|7
 110|An-Naṣr|النصر|3
 111|Al-Masad|المسد|5
 112|Al-Ichlāṣ|الإخلاص|4
-113|Al-Falaq|الفلق|5z
+113|Al-Falaq|الفلق|5
 114|An-Nās|الناس|6`.split('\n').map(x=>{const p=x.split('|');return{num:+p[0],name:p[1],ar:p[2],ay:+p[3]}});
 const JUZ=[[[1,1],[2,141]],[[2,142],[2,252]],[[2,253],[3,92]],[[3,93],[4,23]],[[4,24],[4,147]],[[4,148],[5,81]],[[5,82],[6,110]],[[6,111],[7,87]],[[7,88],[8,40]],[[8,41],[9,92]],[[9,93],[11,5]],[[11,6],[12,52]],[[12,53],[14,52]],[[15,1],[16,128]],[[17,1],[18,74]],[[18,75],[20,135]],[[21,1],[22,78]],[[23,1],[25,20]],[[25,21],[27,55]],[[27,56],[29,45]],[[29,46],[33,30]],[[33,31],[36,27]],[[36,28],[39,31]],[[39,32],[41,46]],[[41,47],[45,37]],[[46,1],[51,30]],[[51,31],[57,29]],[[58,1],[66,12]],[[67,1],[77,50]],[[78,1],[114,6]]];
 let profiles=[],items=[],marks=new Set(),activeProfile=localStorage.getItem('hifz-active-profile'),editing=null,editingProfile=null,selectedAvatar='cat',sortDue=false,month=new Date(),channel=null,reloadTimer;month.setDate(1);
@@ -282,7 +323,54 @@ function renderPlan(){
   </article>`).join('');
 }
 
-function renderOverview(){const done=marks.size;$('#progressBar').style.width=done/114*100+'%';$('#progressText').textContent=done+' von 114 Suren markiert';$('#juzGrid').innerHTML=JUZ.map((r,k)=>{const ss=SURAHS.filter(s=>s.num>=r[0][0]&&s.num<=r[1][0]);return`<article class="juz"><h3>Ǧuzʾ ${k+1}${k===29?' · ʿAmma':''}</h3><div class="surahs">${ss.map(s=>`<button class="sura ${marks.has(s.num)?'done':''}" data-mark="${s.num}">${s.num}. ${esc(s.name)}</button>`).join('')}</div></article>`}).join('')}
+function renderOverview() {
+  const done = marks.size;
+
+  $('#progressBar').style.width =
+    Math.min(100, (done / 114) * 100) + '%';
+
+  $('#progressText').textContent =
+    done + ' von 114 Suren markiert';
+
+  $('#juzGrid').innerHTML = JUZ.map((r, k) => {
+    const startSurah = Number(r[0][0]);
+    const startAyah = Number(r[0][1]);
+    const endSurah = Number(r[1][0]);
+
+    /*
+     * Eine Sure wird dem Juz zugeordnet, in dem sie beginnt.
+     * Beginnt ein Juz mitten in einer Sure, wird diese Sure nicht
+     * erneut im nachfolgenden Juz angezeigt.
+     */
+    const firstDisplayedSurah =
+      startAyah > 1 ? startSurah + 1 : startSurah;
+
+    const ss = SURAHS.filter(
+      s => s.num >= firstDisplayedSurah && s.num <= endSurah
+    );
+
+    return `
+      <article class="juz">
+        <h3>
+          Ǧuzʾ ${k + 1}
+          ${k === 26 ? ' · Aṭ-Ṭūr' : ''}
+          ${k === 29 ? ' · ʿAmma' : ''}
+        </h3>
+
+        <div class="surahs">
+          ${ss.map(s => `
+            <button
+              class="sura ${marks.has(s.num) ? 'done' : ''}"
+              data-mark="${s.num}"
+            >
+              ${s.num}. ${esc(s.name)}
+            </button>
+          `).join('')}
+        </div>
+      </article>
+    `;
+  }).join('');
+}
 function renderCalendar(){const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1),start=new Date(y,m,1-((first.getDay()+6)%7)),end=new Date(start);end.setDate(start.getDate()+41);$('#monthTitle').textContent=month.toLocaleDateString('de-DE',{month:'long',year:'numeric'});
 
 const events=[];
@@ -333,15 +421,59 @@ const PAGES=(()=>{
   const pos=START.map(p=>{const k=seen[p]||0;seen[p]=k+1;return p+k/cnt[p]});
   return pos.map((p,i)=>(i<113?pos[i+1]:605)-p);
 })();
-function renderStats(){
-  const box=$('#statsBox');if(!box)return;
-  const nf=(x,d=0)=>x.toLocaleString('de-DE',{maximumFractionDigits:d});
-  let pg=0,vs=0,n=0;
-  SURAHS.forEach((s,i)=>{if(marks.has(s.num)){pg+=PAGES[i];vs+=s.ay;n++}});
-  const TV=SURAHS.reduce((a,s)=>a+s.ay,0);
-  const pgPct=pg/604*100,vsPct=vs/TV*100;
+function renderStats() {
+  const box = $('#statsBox');
+  if (!box) return;
+
+  const safeNumber = value => {
+    const number = Number(value);
+    return Number.isFinite(number) ? number : 0;
+  };
+
+  const nf = (value, digits = 0) =>
+    safeNumber(value).toLocaleString('de-DE', {
+      maximumFractionDigits: digits
+    });
+
+  let pg = 0;
+  let vs = 0;
+  let n = 0;
+
+  SURAHS.forEach((s, i) => {
+    if (marks.has(s.num)) {
+      pg += safeNumber(PAGES[i]);
+      vs += safeNumber(s.ay);
+      n++;
+    }
+  });
+
+  const TV = SURAHS.reduce(
+    (total, surah) => total + safeNumber(surah.ay),
+    0
+  );
+
+  const pgPct = safeNumber((pg / 604) * 100);
+  const vsPct = TV > 0
+    ? safeNumber((vs / TV) * 100)
+    : 0;
+  
   const juzDone=JUZ.filter(r=>SURAHS.filter(s=>s.num>=r[0][0]&&s.num<=r[1][0]).every(s=>marks.has(s.num))).length;
-  const card=(val,label,pct)=>`<div class="st-card"><b>${val}</b><small>${label}</small>${pct!=null?`<div class="st-bar"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}</div>`;
+
+  const card = (val, label, pct) => {
+  const safePct = Number.isFinite(Number(pct))
+    ? Math.max(0, Math.min(100, Number(pct)))
+    : 0;
+
+  return `
+    <div class="st-card">
+      <b>${val}</b>
+      <small>${label}</small>
+      ${pct != null
+        ? `<div class="st-bar"><i style="width:${safePct}%"></i></div>`
+        : ''}
+    </div>
+  `;
+};
   box.innerHTML=`
     <div class="st-hero">
       <div class="st-big"><b>${nf(pg,1)}</b><span>von 604 Seiten auswendig!</span></div>
@@ -377,5 +509,40 @@ $('#cards').onclick=async e=>{const quick=e.target.closest('[data-quick-days]');
 $('#juzGrid').onclick=async e=>{const b=e.target.closest('[data-mark]');if(!b)return;const n=+b.dataset.mark;if(marks.has(n))await db.from('overview_marks').delete().eq('profile_id',activeProfile).eq('surah_num',n);else await db.from('overview_marks').insert({profile_id:activeProfile,surah_num:n});await reloadAll()};$$('[data-month]').forEach(b=>b.onclick=()=>{if(b.dataset.month==='0'){month=new Date();month.setDate(1)}else month.setMonth(month.getMonth()+ +b.dataset.month);renderCalendar()});
 async function moveItem(id,date){const i=items.find(x=>x.id===id);if(i&&await saveItemRow({...i,next:date,updated_at:new Date().toISOString()}))await reloadAll()}
 let dragId=null,touch=null,hold=null;$('#calendar').addEventListener('dragstart',e=>{const x=e.target.closest('[data-event]');if(x)dragId=x.dataset.event});$('#calendar').addEventListener('dragover',e=>{const d=e.target.closest('.day');if(d){e.preventDefault();$$('.day.drop').forEach(x=>x.classList.remove('drop'));d.classList.add('drop')}});$('#calendar').addEventListener('drop',e=>{const d=e.target.closest('.day');if(d&&dragId){e.preventDefault();moveItem(dragId,d.dataset.date);dragId=null}});$('#calendar').addEventListener('pointerdown',e=>{const x=e.target.closest('[data-event]');if(!x||e.pointerType==='mouse')return;hold=setTimeout(()=>{const r=x.getBoundingClientRect();touch={id:x.dataset.event,el:x,p:e.pointerId,ox:e.clientX-r.left,oy:e.clientY-r.top};x.classList.add('dragging');x.setPointerCapture?.(e.pointerId)},450)});$('#calendar').addEventListener('pointermove',e=>{if(!touch||e.pointerId!==touch.p)return;e.preventDefault();touch.el.style.left=e.clientX-touch.ox+'px';touch.el.style.top=e.clientY-touch.oy+'px';touch.el.style.visibility='hidden';const u=document.elementFromPoint(e.clientX,e.clientY);touch.el.style.visibility='';$$('.day.drop').forEach(x=>x.classList.remove('drop'));u?.closest('.day')?.classList.add('drop')},{passive:false});async function endTouch(e){clearTimeout(hold);if(!touch||e.pointerId!==touch.p)return;touch.el.style.visibility='hidden';const d=document.elementFromPoint(e.clientX,e.clientY)?.closest('.day');touch.el.style.visibility='';const id=touch.id;touch.el.classList.remove('dragging');touch.el.style.left=touch.el.style.top='';touch=null;if(d)await moveItem(id,d.dataset.date)}$('#calendar').addEventListener('pointerup',endTouch);$('#calendar').addEventListener('pointercancel',()=>{clearTimeout(hold);if(touch){touch.el.classList.remove('dragging');touch.el.style.left=touch.el.style.top='';touch=null}});
+
+// ===== Darkmode =====
+const savedTheme = localStorage.getItem('hifz-theme');
+const initialTheme =
+  savedTheme ||
+  (window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light');
+
+document.documentElement.dataset.theme = initialTheme;
+updateThemeButton();
+
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('#themeBtn').textContent = dark ? '☀️' : '🌙';
+  $('#themeBtn').title = dark
+    ? 'Hellen Modus aktivieren'
+    : 'Dunklen Modus aktivieren';
+
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute('content', dark ? '#0c1210' : '#0b774e');
+}
+
+$('#themeBtn').onclick = () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === 'dark'
+      ? 'light'
+      : 'dark';
+
+  document.documentElement.dataset.theme = nextTheme;
+  localStorage.setItem('hifz-theme', nextTheme);
+  updateThemeButton();
+};
+  
 loadProfiles();
 </script></body></html>
