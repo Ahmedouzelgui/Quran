@@ -111,11 +111,86 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--text);widt
   .c-act{flex:1 1 100%;justify-content:flex-end}
   .switch button{padding:7px 8px;font-size:11px}
 }
+
+/* ===== Freunde & Wettkampf ===== */
+.f-av{border-radius:50%;background:linear-gradient(145deg,#1d8664,#0b4938);display:grid;place-items:center;overflow:hidden;padding:5px;border:3px solid #fff;flex:0 0 auto}
+.f-av img{display:block;width:100%;height:100%;object-fit:contain}
+.f-av:has(img.photo){padding:0}
+.fr-hero{position:relative;overflow:hidden;border-radius:24px;padding:22px 18px 0;color:#fff;background:radial-gradient(circle at 15% 0%,#ffd86b55 0,transparent 40%),radial-gradient(circle at 90% 100%,#25a66e66 0,transparent 50%),linear-gradient(150deg,#2c1f63,#120c33);box-shadow:var(--shadow);margin-bottom:14px;text-align:center}
+.fr-stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#ffd86b 1px,transparent 1.6px);background-size:60px 60px,95px 95px;background-position:0 0,30px 40px;opacity:.3;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.12}}
+.fr-hero>*{position:relative}
+.fr-hero h2{margin:0;font-size:clamp(22px,6vw,30px)}
+.fr-hero p{margin:4px 0 12px;opacity:.85;font-size:13px;font-weight:600}
+.fr-hero .switch{display:inline-flex;flex-wrap:wrap;justify-content:center;background:#ffffff1a;border-color:#ffffff33}
+.fr-hero .switch button{color:#fff}
+.fr-hero .switch button.active{background:#ffd86b;color:#2c1f63}
+.fr-lead{font-weight:800;font-size:15px;margin-top:14px}
+.podium{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin-top:38px}
+.pod{flex:0 1 150px;min-width:0;display:flex;flex-direction:column;align-items:center;animation:rise .8s cubic-bezier(.2,.9,.3,1.25) both}
+.pod.p1{animation-delay:.3s}.pod.p2{animation-delay:.1s}.pod.p3{animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:none}}
+.pod-av{position:relative}
+.pod .f-av{width:76px;height:76px;border-color:#ffffffcc}
+.pod.p1 .f-av{width:100px;height:100px;border-color:#ffd86b;box-shadow:0 0 0 4px #ffd86b55,0 0 34px #ffd86b99}
+.pod.p2 .f-av{border-color:#dfe5ee}.pod.p3 .f-av{border-color:#e6a774}
+.crown{position:absolute;top:-30px;left:50%;font-size:34px;transform:translateX(-50%) rotate(-8deg);animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 3px 4px #0006);z-index:2}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-6px) rotate(8deg)}}
+.pod-name{font-weight:800;margin-top:7px;font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-val{font-size:12px;opacity:.9;font-weight:700}
+.pod-step{width:100%;margin-top:8px;border-radius:14px 14px 0 0;display:grid;place-items:center;font-size:34px;box-shadow:inset 0 3px 0 #ffffff66}
+.pod.p1 .pod-step{height:115px;background:linear-gradient(180deg,#ffd86b,#c98a0f)}
+.pod.p2 .pod-step{height:82px;background:linear-gradient(180deg,#e7ecf2,#8f9bab)}
+.pod.p3 .pod-step{height:60px;background:linear-gradient(180deg,#f3be91,#a9652f)}
+.fr-sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+.fr-sec h3{margin:0 0 10px;font-size:15px}
+.lane{position:relative;height:46px;margin:7px 0;border-radius:23px;background:repeating-linear-gradient(90deg,transparent 0 22px,color-mix(in srgb,var(--line) 80%,transparent) 22px 24px),color-mix(in srgb,var(--green) 7%,var(--bg));border:1px solid var(--line)}
+.lane.me{border:2px solid var(--green)}
+.lane::after{content:"🏁";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:20px}
+.lane-fill{position:absolute;left:0;top:0;bottom:0;border-radius:23px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--green) 40%,transparent));animation:fill 1.6s ease-out both}
+@keyframes fill{from{width:40px}}
+.runner{position:absolute;top:3px;width:38px;height:38px;z-index:2;animation:run 1.6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes run{from{left:4px}}
+.runner .f-av{width:38px;height:38px;padding:3px;border-width:2px;animation:hop .4s ease-in-out 4}
+@keyframes hop{50%{transform:translateY(-5px)}}
+.runner span{position:absolute;left:44px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11px;font-weight:800;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+.runner.flip span{left:auto;right:44px}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.award{border-radius:16px;padding:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--yellow) 20%,var(--card)),var(--card));border:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.award.free{background:var(--bg);opacity:.75}
+.award .em{font-size:32px;line-height:1}
+.award b{display:block;font-size:12px}
+.award .det{font-size:11px;color:var(--muted)}
+.award .who{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:3px 0 1px;font-weight:800;font-size:13px}
+.award .who .f-av{width:24px;height:24px;padding:2px;border-width:1px}
+.rank-row{display:grid;grid-template-columns:40px 46px 1fr auto;gap:10px;align-items:center;padding:9px 8px;border-radius:12px}
+.rank-row+.rank-row{border-top:1px solid var(--line)}
+.rank-row.me{background:color-mix(in srgb,var(--green) 12%,var(--card))}
+.rank-no{font-size:22px;text-align:center;font-weight:900;color:var(--muted)}
+.rank-row .f-av{width:46px;height:46px;padding:4px;border-width:2px;border-color:var(--line)}
+.rank-name{font-weight:800;font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.me-tag{font-size:10px;background:var(--green);color:#fff;border-radius:99px;padding:1px 7px}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.chip{font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--green) 15%,var(--bg));color:var(--green)}
+.chip.warn{background:color-mix(in srgb,var(--red) 14%,var(--bg));color:var(--red)}
+.rbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin-top:6px}
+.rbar i{display:block;height:100%}
+.gap-note{font-size:10.5px;color:var(--muted);margin-top:3px}
+.rank-val{text-align:right;font-weight:900;font-size:16px;white-space:nowrap}
+.rank-val small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+@media(max-width:700px){
+  .nav button{padding:8px 3px;font-size:10.5px}
+  .pod .f-av{width:64px;height:64px}.pod.p1 .f-av{width:84px;height:84px}
+  .pod.p1 .pod-step{height:95px}.pod.p2 .pod-step{height:68px}.pod.p3 .pod-step{height:50px}
+  .rank-row{grid-template-columns:30px 40px 1fr auto;gap:8px}
+  .rank-row .f-av{width:40px;height:40px}
+}
+  
 </style>
 </head><body>
 <div id="profileScreen" class="overlay" hidden><div class="profiles"><h1>Wer lernt gerade?</h1><div id="profileGrid" class="profile-grid"></div><button id="manageProfiles" class="manage">Profile verwalten</button></div></div>
 
-<header class="top"><div class="logo">۞</div><nav class="nav"><button class="active" data-view="plan">Wiederholungsplan</button><button data-view="overview">Übersicht</button><button data-view="calendar">Kalender</button></nav><div class="actions"><button id="themeBtn" class="btn round">◐</button><button id="profileBtn" class="round profileBtn">?</button></div></header>
+<header class="top"><div class="logo">۞</div><nav class="nav"><button class="active" data-view="plan">Wiederholungsplan</button><button data-view="overview">Übersicht</button><button data-view="friends">Freunde</button><button data-view="calendar">Kalender</button></nav><div class="actions"><button id="themeBtn" class="btn round">◐</button><button id="profileBtn" class="round profileBtn">?</button></div></header>
 
 <main id="planPanel">
   <div class="heading">
@@ -140,6 +215,10 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--text);widt
   <div id="statsBox"></div>
   <div id="juzGrid" class="juz-grid"></div>
 </section>
+
+<section id="friendsPanel" class="panel" hidden>
+  <div id="friendsBox"></div>
+</section> 
 
 <section id="calendarPanel" class="panel" hidden><div class="calbar"><button class="btn" data-month="-1">‹ Zurück</button><h2 id="monthTitle"></h2><div><button class="btn" data-month="0">Heute</button> <button class="btn" data-month="1">Weiter ›</button></div></div><p style="color:var(--muted)">Rot: überfällig. Gestrichelt: nächste vorausberechnete Wiederholung.</p><div id="calendar" class="calendar"></div></section>
 
@@ -477,7 +556,7 @@ $('#profileBtn').onclick=()=>{$('#profileScreen').hidden=false;renderProfiles()}
 $$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
 
 // ===== Navigation =====
-$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.toggle('active',x===b));$('#planPanel').hidden=b.dataset.view!=='plan';$('#overviewPanel').hidden=b.dataset.view!=='overview';$('#calendarPanel').hidden=b.dataset.view!=='calendar';if(b.dataset.view==='calendar')renderCalendar();if(b.dataset.view==='overview')renderOverview()});
+$$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['plan','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends()});
 
 // ===== Einträge =====
 $('#sortBtn').onclick=()=>{sortDue=!sortDue;renderPlan()};
@@ -521,5 +600,127 @@ document.documentElement.dataset.theme=savedTheme||(window.matchMedia('(prefers-
 updateThemeButton();
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hifz-theme',t);updateThemeButton()};
 
+// ===== Freunde & Wettkampf =====
+let frMode=localStorage.getItem('hifz-fr-mode')||'hifz',frData=null,frTimer=null;
+const FR_MODES={hifz:{t:'Am meisten auswendig',icon:'📖'},green:{t:'Am meisten grün',icon:'🌿'},week:{t:'Fleiß der Woche',icon:'🔥'}};
+
+async function loadFriends(){
+  const box=$('#friendsBox');
+  if(!frData)box.innerHTML='<div class="empty">Wettkampf wird geladen …</div>';
+  const [a,b]=await Promise.all([
+    db.from('hifz_items').select('profile_id,next,last,interval'),
+    db.from('overview_marks').select('profile_id,surah_num')
+  ]);
+  if(a.error||b.error){box.innerHTML=`<div class="empty">Daten der Freunde konnten nicht geladen werden.<br><small>${esc((a.error||b.error).message)}</small></div>`;return}
+  frData={items:a.data||[],marks:b.data||[]};
+  renderFriends();
+}
+
+function friendStats(){
+  const t=TODAY();
+  return profiles.map(p=>{
+    const its=frData.items.filter(i=>i.profile_id===p.id);
+    const mk=new Set(frData.marks.filter(m=>m.profile_id===p.id).map(m=>m.surah_num));
+    let pages=0,verses=0;
+    mk.forEach(n=>{const s=SURAHS[n-1];if(s){pages+=PAGES[n-1];verses+=s.ay}});
+    const c={ok:0,today:0,over:0,none:0};
+    its.forEach(i=>c[status(i)]++);
+    const week=its.filter(i=>i.last&&diffDays(i.last,t)>=0&&diffDays(i.last,t)<=6).length;
+    const juz=SEGMENTS.filter(seg=>seg.every(s=>mk.has(s.num))).length;
+    const amma=[...mk].filter(n=>n>=78).length;
+    return {p,its:its.length,surahs:mk.size,pages,verses,pct:pages/604*100,juz,amma,week,greenPct:its.length?c.ok/its.length*100:0,...c};
+  });
+}
+
+function renderFriends(){
+  const box=$('#friendsBox');
+  if(!frData)return;
+  if(!profiles.length){box.innerHTML='<div class="empty">Noch keine Profile vorhanden.</div>';return}
+
+  const M={
+    hifz:{score:s=>s.pages,g:s=>s.pages,val:s=>nf(s.pct,1)+' %',sub:s=>nf(s.pages,1)+' Seiten',unit:d=>nf(d,1)+' Seiten',title:'🏁 Das große Ḥifẓ-Rennen',
+      lead:s=>`mit ${nf(s.pct,1)} % vom Qurʾān`},
+    green:{score:s=>s.ok+s.greenPct/1000,g:s=>s.ok,val:s=>s.ok+' 🌿',sub:s=>nf(s.greenPct,0)+' % grün',unit:d=>d+(d===1?' grüner Eintrag':' grüne Einträge'),title:'🌿 Wer hält seinen Garten grün?',
+      lead:s=>`mit ${s.ok} grünen Einträgen`},
+    week:{score:s=>s.week,g:s=>s.week,val:s=>s.week+'×',sub:()=>'in 7 Tagen',unit:d=>d+(d===1?' Wiederholung':' Wiederholungen'),title:'🔥 Der Wochen-Sprint',
+      lead:s=>`mit ${s.week} Wiederholungen diese Woche`}
+  }[frMode];
+
+  const list=friendStats().map(s=>({...s,score:M.score(s)})).sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name));
+  const max=Math.max(0,...list.map(s=>s.score));
+  const lead=list[0];
+  const fav=p=>`<div class="f-av">${avatarMarkup(p.avatar)}</div>`;
+
+  // Podest
+  const top=list.slice(0,3);
+  const pod=(s,i)=>`<div class="pod p${i+1}"><div class="pod-av">${i===0&&s.score>0?'<div class="crown">👑</div>':''}${fav(s.p)}</div><div class="pod-name">${esc(s.p.name)}</div><div class="pod-val">${M.val(s)}</div><div class="pod-step">${['🥇','🥈','🥉'][i]}</div></div>`;
+  const podium=[1,0,2].filter(i=>top[i]).map(i=>pod(top[i],i)).join('');
+  const leadText=max>0?`✨ ${esc(lead.p.name)} führt ${M.lead(lead)}!`:'Noch alles offen – wer legt zuerst los? 🚀';
+
+  // Rennbahn
+  const race=list.map(s=>{
+    const f=max>0?s.score/max:0,me=s.p.id===activeProfile;
+    return `<div class="lane ${me?'me':''}"><div class="lane-fill" style="width:calc(${f} * (100% - 84px) + 42px)"></div><div class="runner ${f>.55?'flip':''}" style="left:calc(${f} * (100% - 84px) + 4px)">${fav(s.p)}<span>${esc(s.p.name)} · ${M.val(s)}</span></div></div>`;
+  }).join('');
+
+  // Auszeichnungen
+  const AW=[
+    {em:'👑',t:'Ḥāfiẓ-Krone',d:'Meiste Seiten auswendig',v:s=>s.pages,f:v=>nf(v,1)+' Seiten'},
+    {em:'🌿',t:'Grüner Daumen',d:'Höchster Anteil grüner Einträge',v:s=>s.its?s.greenPct:0,f:v=>nf(v,0)+' % grün'},
+    {em:'🔥',t:'Fleißbiene',d:'Meiste Wiederholungen in 7 Tagen',v:s=>s.week,f:v=>v+'× wiederholt'},
+    {em:'🧩',t:'Ǧuzʾ-Sammler',d:'Meiste komplette Ǧuzʾ',v:s=>s.juz,f:v=>v+' Ǧuzʾ komplett'},
+    {em:'🌙',t:'ʿAmma-Champion',d:'Meiste Suren aus Ǧuzʾ ʿAmma',v:s=>s.amma,f:v=>v+' / 37 Suren'},
+    {em:'📚',t:'Großer Plan',d:'Meiste Einträge im Wiederholungsplan',v:s=>s.its,f:v=>v+' Einträge'}
+  ];
+  const awards=AW.map(a=>{
+    const best=Math.max(0,...list.map(a.v));
+    const w=best>0?list.filter(s=>Math.abs(a.v(s)-best)<1e-9):[];
+    return `<div class="award ${w.length?'':'free'}"><div class="em">${a.em}</div><div><b>${a.t}</b><div class="who">${w.length?w.map(s=>`${fav(s.p)}${esc(s.p.name)}`).join(' '):'Noch frei – schnapp sie dir!'}</div><div class="det">${w.length?a.f(best):a.d}</div></div></div>`;
+  }).join('');
+
+  // Rangliste
+  const rows=list.map((s,i)=>{
+    const me=s.p.id===activeProfile;
+    let gap='';
+    if(i>0){const d=M.g(list[i-1])-M.g(s);gap=d>0?`Noch ${M.unit(d)} bis Platz ${i} 💪`:`Gleichauf mit Platz ${i}`}
+    else if(max>0)gap='Spitzenreiter 🏆';
+    const bar=frMode==='green'
+      ?(s.its?[['ok','var(--green)'],['today','var(--yellow)'],['over','var(--red)'],['none','var(--none)']].map(([k,c])=>`<i style="width:${s[k]/s.its*100}%;background:${c}"></i>`).join(''):'')
+      :`<i style="width:${frMode==='hifz'?Math.min(100,s.pct):(s.its?s.week/s.its*100:0)}%;background:var(--green)"></i>`;
+    return `<div class="rank-row ${me?'me':''}">
+      <div class="rank-no">${i<3&&s.score>0?['🥇','🥈','🥉'][i]:i+1}</div>
+      ${fav(s.p)}
+      <div>
+        <div class="rank-name">${esc(s.p.name)}${me?'<span class="me-tag">Du</span>':''}</div>
+        <div class="chips"><span class="chip">${s.surahs} Suren</span><span class="chip">${s.juz} Ǧuzʾ</span><span class="chip">${s.ok} grün</span>${s.over?`<span class="chip warn">${s.over} überfällig</span>`:''}</div>
+        <div class="rbar">${bar}</div>
+        <div class="gap-note">${gap}</div>
+      </div>
+      <div class="rank-val">${M.val(s)}<small>${M.sub(s)}</small></div>
+    </div>`;
+  }).join('');
+
+  box.innerHTML=`
+    <div class="fr-hero">
+      <div class="fr-stars"></div>
+      <h2>🏆 Ḥifẓ-Wettkampf</h2>
+      <p>Gemeinsam auswendig lernen – wer liegt vorne?</p>
+      <div class="switch">${Object.entries(FR_MODES).map(([k,m])=>`<button data-fr="${k}" class="${k===frMode?'active':''}">${m.icon} ${m.t}</button>`).join('')}</div>
+      <div class="fr-lead">${leadText}</div>
+      <div class="podium">${podium}</div>
+    </div>
+    <div class="fr-sec"><h3>${M.title}</h3>${race}</div>
+    <div class="fr-sec"><h3>🎖️ Auszeichnungen</h3><div class="awards">${awards}</div></div>
+    <div class="fr-sec"><h3>📋 Rangliste</h3>${rows}</div>`;
+}
+
+$('#friendsBox').onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;frMode=b.dataset.fr;localStorage.setItem('hifz-fr-mode',frMode);renderFriends()};
+
+// Live-Aktualisierung, wenn Freunde etwas ändern
+db.channel('hifz-friends')
+  .on('postgres_changes',{event:'*',schema:'public',table:'hifz_items'},()=>{if(!$('#friendsPanel').hidden){clearTimeout(frTimer);frTimer=setTimeout(loadFriends,300)}})
+  .on('postgres_changes',{event:'*',schema:'public',table:'overview_marks'},()=>{if(!$('#friendsPanel').hidden){clearTimeout(frTimer);frTimer=setTimeout(loadFriends,300)}})
+  .subscribe();
+  
 loadProfiles();
 </script></body></html>
