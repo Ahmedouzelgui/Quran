@@ -673,7 +673,7 @@ $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='da
 
 // ===== Freunde & Wettkampf =====
 let frMode=localStorage.getItem('hifz-fr-mode')||'hifz',frData=null,frTimer=null;
-const FR_MODES={hifz:{t:'Am meisten auswendig',icon:'📖'},green:{t:'Am meisten grün',icon:'🌿'},week:{t:'Fleiß der Woche',icon:'🔥'}};
+const FR_MODES={hifz:{t:'Am meisten auswendig',icon:'📖'},week:{t:'Fleiß der Woche',icon:'🔥'}};\nif(!FR_MODES[frMode])frMode='hifz';
 
 async function loadFriends(){
   const box=$('#friendsBox');
@@ -712,7 +712,7 @@ function renderFriends(){
     hifz:{score:s=>s.pages,g:s=>s.pages,val:s=>nf(s.pct,1)+' %',sub:s=>nf(s.pages,1)+' Seiten',unit:d=>nf(d,1)+' Seiten',title:'🏁 Das große Ḥifẓ-Rennen',
       lead:s=>`mit ${nf(s.pct,1)} % vom Qurʾān`},
     green:{score:s=>s.ok+s.greenPct/1000,g:s=>s.ok,val:s=>s.ok+' 🌿',sub:s=>nf(s.greenPct,0)+' % grün',unit:d=>d+(d===1?' grüner Eintrag':' grüne Einträge'),title:'🌿 Wer hält seinen Garten grün?',
-      lead:s=>`mit ${s.ok} grünen Einträgen`},
+      lead:s=>`mit ${s.ok} im Rhythmusen Einträgen`},
     week:{score:s=>s.week,g:s=>s.week,val:s=>s.week+'×',sub:()=>'in 7 Tagen',unit:d=>d+(d===1?' Wiederholung':' Wiederholungen'),title:'🔥 Der Wochen-Sprint',
       lead:s=>`mit ${s.week} Wiederholungen diese Woche`}
   }[frMode];
@@ -737,7 +737,7 @@ function renderFriends(){
   // Auszeichnungen
   const AW=[
     {em:'👑',t:'Ḥāfiẓ-Krone',d:'Meiste Seiten auswendig',v:s=>s.pages,f:v=>nf(v,1)+' Seiten'},
-    {em:'🌿',t:'Grüner Daumen',d:'Höchster Anteil grüner Einträge',v:s=>s.its?s.greenPct:0,f:v=>nf(v,0)+' % grün'},
+    {em:'✓',t:'Plan im Rhythmus',d:'Anteil der Einträge ohne Überfälligkeit',v:s=>s.its?s.greenPct:0,f:v=>nf(v,0)+' % nicht überfällig'},
     {em:'🔥',t:'Fleißbiene',d:'Meiste Wiederholungen in 7 Tagen',v:s=>s.week,f:v=>v+'× wiederholt'},
     {em:'🧩',t:'Ǧuzʾ-Sammler',d:'Meiste komplette Ǧuzʾ',v:s=>s.juz,f:v=>v+' Ǧuzʾ komplett'},
     {em:'🌙',t:'ʿAmma-Champion',d:'Meiste Suren aus Ǧuzʾ ʿAmma',v:s=>s.amma,f:v=>v+' / 37 Suren'},
