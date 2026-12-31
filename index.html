@@ -710,7 +710,7 @@ renderCalendar=function(){
 
 /* ===== Tagesansicht & Reihenfolge ===== */
 function renderToday(){
-  const today=TODAY(),due=items.filter(i=>i.next&&i.next<=today).sort((a,b)=>(a.next||'').localeCompare(b.next||'));
+  const today=TODAY(),due=items.filter(i=>i.next&&i.next<=today).sort((a,b)=>(a.next||'').localeCompare(b.next||''));
   const learnedDays=[...new Set(memorizationLogs.map(x=>x.learned_on).filter(Boolean))].sort().reverse();let streak=0,check=TODAY();
   if(learnedDays.length&&diffDays(learnedDays[0],check)>0)check=addDays(check,-1);
   while(learnedDays.includes(check)){streak++;check=addDays(check,-1)}
