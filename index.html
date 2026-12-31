@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20261231-6';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20261231-7';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -128,6 +128,7 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--text);widt
 
   
 
+.community-period{margin:0 0 22px}.community-period h3{font-size:13px;font-weight:850;letter-spacing:.01em;color:var(--muted);margin:18px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}.community-period:first-child h3{margin-top:4px}.community-period-feed{display:grid;gap:10px}
 .f-av{width:38px;height:38px;min-width:38px;max-width:38px;flex:0 0 38px;aspect-ratio:1/1;display:block;position:relative;overflow:hidden;border-radius:50%;background:var(--bg);border:1px solid var(--line)}.f-av img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:cover;border-radius:50%}.feed-row{align-items:flex-start}.feed-row>div:nth-child(2){min-width:0;flex:1}
 /* ===== Relaunch 2026 ===== */
 :root{--bg:#f5f7f5;--card:#fff;--text:#17231d;--muted:#718078;--line:#e1e8e3;--green:#16734e;--green2:#0e5038;--r:20px;--shadow:0 12px 35px -25px #0b3522aa}
@@ -654,12 +655,15 @@ async function loadCommunityActivity(){
  const rows=[...(l.data||[]).map(x=>({...x,kind:'log',activity_key:'log_'+x.id})),...surahEvents.values()].sort((a,b)=>String(b.created_at||b.latest).localeCompare(String(a.created_at||a.latest))).slice(0,40);
  const keys=rows.map(x=>x.activity_key);let comments=[];
  if(keys.length){const q=await db.from('community_comments').select('*,profiles(name,avatar)').in('activity_key',keys).order('created_at',{ascending:true});if(q.error){f.innerHTML='<div class="empty">Kommentare konnten nicht geladen werden: '+esc(q.error.message)+'</div>';return}comments=q.data||[]}
- f.innerHTML=rows.length?rows.map(x=>{
+ const buckets=[{key:'today',title:'Heute',items:[]},{key:'week',title:'Letzte 7 Tage',items:[]},{key:'older',title:'Vor längerer Zeit',items:[]}];
+ rows.forEach(x=>{const day=String(x.created_at||x.latest||'').slice(0,10),age=diffDays(day,TODAY());const bucket=age<=0?buckets[0]:age<=7?buckets[1]:buckets[2];bucket.items.push(x)});
+ const renderActivity=x=>{
   const own=comments.filter(c=>c.activity_key===x.activity_key),name=esc(x.profiles?.name||'Lernpartner'),surah=esc(SURAHS[x.surah_num-1]?.name||'einer Sure'),date=activityTimeLabel(x.created_at||x.latest);
   const desc=x.kind==='surah'?'hat '+surah+' abgeschlossen.':'hat '+(x.ayah_to-x.ayah_from+1)+' Verse aus '+surah+' neu gelernt.';
   const detail=x.kind==='surah'?'Sure vollständig auswendig':'Verse '+x.ayah_from+'–'+x.ayah_to;
   return '<article class="feed-row" data-activity-card="'+x.activity_key+'"><div class="f-av">'+avatarMarkup(x.profiles?.avatar||'cat')+'</div><div style="flex:1;min-width:0"><b>'+name+'</b><p>'+desc+'</p><small>'+date+' · '+detail+'</small><div class="feed-actions"><button class="feed-comment-toggle" data-comment-toggle data-activity="'+x.activity_key+'">♡ Kommentieren · '+own.length+'</button></div><div class="activity-comments" data-comments-key="'+x.activity_key+'" hidden>'+(own.length?own.map(c=>'<div class="activity-comment"><b>'+esc(c.profiles?.name||'Lernpartner')+'</b>'+esc(c.comment)+'</div>').join(''):'<div class="activity-comment" style="color:var(--muted)">Noch keine Kommentare.</div>')+'<div class="activity-comment-form"><input data-comment-input="'+x.activity_key+'" maxlength="500" placeholder="Kommentar schreiben …"><button data-comment-send="'+x.activity_key+'">Senden</button></div></div></div></article>'
- }).join(''):'<div class="empty">Noch keine Aktivitäten. Wenn jemand eine Sure abschließt oder neue Verse einträgt, erscheint das hier.</div>';
+ };
+ f.innerHTML=rows.length?buckets.filter(b=>b.items.length).map(b=>'<section class="community-period"><h3>'+b.title+'</h3><div class="community-period-feed">'+b.items.map(renderActivity).join('')+'</div></section>').join(''):'<div class="empty">Noch keine Aktivitäten. Wenn jemand eine Sure abschließt oder neue Verse einträgt, erscheint das hier.</div>';
 }
 // Live-Aktualisierung der Community
 db.channel('hifz-community').on('postgres_changes',{event:'INSERT',schema:'public',table:'memorization_logs'},payload=>{showActivityBanner(payload.new,'log');if(!$('#friendsPanel').hidden)loadCommunityActivity()}).on('postgres_changes',{event:'INSERT',schema:'public',table:'overview_marks'},payload=>{showActivityBanner(payload.new,'surah');if(!$('#friendsPanel').hidden)loadCommunityActivity()}).on('postgres_changes',{event:'INSERT',schema:'public',table:'memorization_verse_progress'},async payload=>{const x=payload.new,su=SURAHS[Number(x.surah_num)-1];if(su&&x.profile_id!==activeProfile){const {data}=await db.from('memorization_verse_progress').select('ayah_num').eq('profile_id',x.profile_id).eq('surah_num',x.surah_num);if((data||[]).length>=su.ay)showActivityBanner(x,'surah')}if(!$('#friendsPanel').hidden)loadCommunityActivity()}).on('postgres_changes',{event:'*',schema:'public',table:'community_comments'},()=>{if(!$('#friendsPanel').hidden)loadCommunityActivity()}).subscribe();
