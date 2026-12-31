@@ -612,14 +612,12 @@ document.documentElement.dataset.theme=savedTheme||(window.matchMedia('(prefers-
 updateThemeButton();
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hifz-theme',t);updateThemeButton()};
 
-// ===== Freunde & Wettkampf =====
-let frMode=localStorage.getItem('hifz-fr-mode')||'hifz',frData=null,frTimer=null;
-const FR_MODES={hifz:{t:'Am meisten auswendig',icon:'📖'},week:{t:'Fleiß der Woche',icon:'🔥'}};
-if(!FR_MODES[frMode])frMode='hifz';
+// ===== Community =====
+let frData=null;
 
 async function loadFriends(){
   const box=$('#friendsBox');
-  if(!frData)box.innerHTML='<div class="empty">Wettkampf wird geladen …</div>';
+  if(!frData)box.innerHTML='<div class="empty">Community wird geladen …</div>';
   const [a,b]=await Promise.all([
     db.from('hifz_items').select('profile_id,next,last,interval'),
     db.from('overview_marks').select('profile_id,surah_num')
