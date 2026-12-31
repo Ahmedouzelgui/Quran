@@ -720,7 +720,8 @@ function renderToday(){
   $('#todayNewCount').textContent='+';
   $('#todayDueList').innerHTML=due.length?due.slice(0,6).map(i=>'<div class="today-due-item '+(i.next<today?'over':'')+'"><span class="today-due-dot"></span><span class="today-due-name">'+esc(i.name)+'</span><span class="today-due-date">'+(i.next<today?dueText(i):'Heute fällig')+'</span></div>').join(''):'<div class="today-empty">Keine Wiederholungen fällig. Nutze die Zeit für neue memorierte Abschnitte.</div>';
 }
-// Neue Lernabschnitte werden im Bereich „Neu auswendig“ erfasst.\n$$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.nav [data-view="'+b.dataset.go+'"]')?.click()));
+// Neue Lernabschnitte werden im Bereich „Neu auswendig“ erfasst.
+$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.nav [data-view="'+b.dataset.go+'"]')?.click()));
 let reorderId=null,reorderTimer=null,reorderPointer=null;
 $('#cards').addEventListener('pointerdown',e=>{
   const grip=e.target.closest('[data-drag-grip]');if(!grip||sortDue)return;
