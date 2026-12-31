@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20261231-4';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20261231-5';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -743,7 +743,7 @@ function renderToday(){
   $('#todayDueCount').textContent=due.length;
   $('#todayDueMeta').textContent=due.length?due.filter(i=>i.next<today).length+' überfällig · '+due.filter(i=>i.next===today).length+' heute fällig':'Dein Wiederholungsplan ist aktuell.';
   const todayRows=verseProgress.filter(x=>x.completed_on===today),todayVerses=todayRows.length,todayPages=todayRows.reduce((n,x)=>n+PAGES[x.surah_num-1]/SURAHS[x.surah_num-1].ay,0),unit=dailyGoal.unit==='pages'?'pages':'verses',done=unit==='pages'?todayPages:todayVerses,target=Math.max(1,Number(dailyGoal.amount)||5),unitLabel=unit==='pages'?'Seiten':'Verse';
-  $('#todayMemGoal').textContent=target.toLocaleString('de-DE');$('#todayMemGoalLabel').textContent=unitLabel+' als Tagesziel';$('#todayMemMeta').textContent=nf(done,1)+' / '+nf(target,1)+' '+unitLabel+' gelernt';$('#todayMemProgress').style.width=Math.min(100,done/target*100)+'%';const reviewedToday=dailyActivity.some(x=>x.activity_date===today&&x.activity_type==='review'),memorizedGoalReached=done>=target;$('.today-review').classList.toggle('is-done',reviewedToday);$('.today-new').classList.toggle('is-done',memorizedGoalReached);
+  $('#todayMemGoal').textContent=target.toLocaleString('de-DE');$('#todayMemGoalLabel').textContent=unitLabel+' als Tagesziel';$('#todayMemMeta').textContent=nf(done,1)+' / '+nf(target,1)+' '+unitLabel+' gelernt';$('#todayMemProgress').style.width=Math.min(100,done/target*100)+'%';const reviewPlanComplete=items.length>0&&items.every(i=>status(i)==='ok'),memorizedGoalReached=done>=target;$('.today-review').classList.toggle('is-done',reviewPlanComplete);$('.today-new').classList.toggle('is-done',memorizedGoalReached);
   const reviewed=new Set(dailyActivity.filter(x=>x.activity_type==='review').map(x=>x.activity_date)),memorized=new Set(dailyActivity.filter(x=>x.activity_type==='memorized').map(x=>x.activity_date)),valid=new Set([...reviewed].filter(day=>memorized.has(day)));let cursor=valid.has(today)?today:addDays(today,-1),streak=0;while(valid.has(cursor)){streak++;cursor=addDays(cursor,-1)}$('#todayStreakMini').textContent=streak;
   const pos=currentSurahNum?nextVerse(currentSurahNum):null;$('#todayCurrentPosition').textContent=currentSurahNum?(pos?SURAHS[currentSurahNum-1].name+' · Vers '+pos:'Sure '+SURAHS[currentSurahNum-1].name+' vollständig gelernt'):'Keine aktuelle Sure eingestellt';$('#todayDueList').innerHTML=due.length?due.slice(0,6).map(i=>'<div class="today-due-item '+(i.next<today?'over':'')+'"><span class="today-due-dot"></span><span class="today-due-name">'+esc(i.name)+'</span><span class="today-due-date">'+(i.next<today?dueText(i):'Heute fällig')+'</span></div>').join(''):'<div class="today-empty">Keine Wiederholungen fällig.</div>';
 }
