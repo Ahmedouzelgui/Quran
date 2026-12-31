@@ -269,7 +269,7 @@ main,.panel{max-width:1180px;padding:30px clamp(16px,4vw,48px) 120px}
   <section class="today-section"><div class="section-title"><div><div class="eyebrow">ALS NÄCHSTES</div><h2>Deine fälligen Wiederholungen</h2></div><button class="text-btn" data-go="plan">Alle anzeigen</button></div><div id="todayDueList" class="today-due-list"></div></section>
   <section class="today-note"><span class="note-mark">۞</span><div><b>Beständigkeit vor Menge.</b><p>Ein klarer, machbarer Tagesplan ist besser als ein überladener, den du morgen schon wieder ignorierst.</p></div></section>
 </section>
-<main id="planPanel">
+<main id="planPanel" hidden>
   <div class="heading">
     <h2 id="countTitle" style="margin:0">0 Einträge im Überblick</h2>
     <button id="sortBtn" class="btn">Nach Fälligkeit</button>
@@ -801,8 +801,8 @@ $('#sortInput').closest('.field').insertAdjacentHTML('beforebegin',
 
 // Automatische Seitenzahl einer bekannten Sure aus dem Eingabetext ermitteln
 function knownSurahFromInput(){
-  const raw=$('#surahInput').value.trim(),n=parseInt(raw);
-  return SURAHS.find(x=>x.num===n)||SURAHS.find(x=>x.name.toLowerCase()===raw.toLowerCase())||null;
+  const raw=$('#surahInput').value.trim(),match=raw.match(/^(\\d{1,3})\\s*[·-]\\s*(.+)$/);
+  return match?SURAHS.find(x=>x.num===Number(match[1])&&x.name.toLowerCase()===match[2].trim().toLowerCase())||null:SURAHS.find(x=>x.name.toLowerCase()===raw.toLowerCase())||null;
 }
 function updatePagesHint(){
   const k=knownSurahFromInput(),hint=$('#pagesHint'),inp=$('#pagesInput');
@@ -880,7 +880,7 @@ function renderToday(){
   $('#todayDate').textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('#todayDueCount').textContent=due.length;
   $('#todayDueMeta').textContent=due.length?due.filter(i=>i.next<today).length+' überfällig · '+due.filter(i=>i.next===today).length+' heute fällig':'Dein Wiederholungsplan ist aktuell.';
-  $('#todayNewCount').textContent=items.length;
+  $('#todayNewCount').textContent='+';
   $('#todayDueList').innerHTML=due.length?due.slice(0,6).map(i=>'<div class="today-due-item '+(i.next<today?'over':'')+'"><span class="today-due-dot"></span><span class="today-due-name">'+esc(i.name)+'</span><span class="today-due-date">'+(i.next<today?dueText(i):'Heute fällig')+'</span></div>').join(''):'<div class="today-empty">Keine Wiederholungen fällig. Nutze die Zeit für neue memorierte Abschnitte.</div>';
 }
 $('#todayAdd').onclick=()=>$('#addBtn').click();
