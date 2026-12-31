@@ -197,12 +197,78 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--text);widt
 .pages-hint{display:block;font-size:11px;color:var(--muted);margin-top:4px}
 
   
+
+/* ===== Relaunch 2026 ===== */
+:root{--bg:#f5f7f5;--card:#fff;--text:#17231d;--muted:#718078;--line:#e1e8e3;--green:#16734e;--green2:#0e5038;--r:20px;--shadow:0 12px 35px -25px #0b3522aa}
+html[data-theme=dark]{--bg:#0e1511;--card:#18231d;--text:#edf5ef;--muted:#a0afa5;--line:#2b3a31;--green:#32a875;--green2:#176344}
+body{letter-spacing:-.012em}
+.top{padding:12px clamp(16px,4vw,48px);gap:20px}
+.logo{border-radius:14px;box-shadow:0 7px 20px #0b774e35}
+.nav{gap:5px}
+.nav button{border:0;background:transparent;border-radius:12px;padding:10px 14px;color:var(--muted);font-size:13px}
+.nav button.active{background:color-mix(in srgb,var(--green) 12%,var(--card));color:var(--green)}
+main,.panel{max-width:1180px;padding:30px clamp(16px,4vw,48px) 120px}
+.heading{margin-bottom:20px}
+.heading h2{font-size:22px;letter-spacing:-.04em}
+.btn,.nav button{transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.btn{border-radius:12px;padding:10px 15px}
+.btn:hover,.nav button:hover{transform:translateY(-1px)}
+.plus{width:42px;height:42px;font-size:23px}
+.cards{gap:8px}
+.cards .card{padding:12px 14px;border-radius:14px;min-height:64px}
+.cards .card h3{font-size:14px}
+.cards .c-main{flex:1 1 190px}
+.cards .c-dates{font-size:11px}
+.cards .c-act{gap:6px}
+.cards .card.dragging-card{opacity:.42;transform:scale(.985)}
+.cards .card.drop-target{outline:2px solid var(--green);outline-offset:2px}
+.drag-grip{border:0;background:#ffffff30;color:inherit;border-radius:7px;width:25px;height:28px;font-size:15px;cursor:grab;touch-action:none}
+.cards .card .drag-grip{flex:0 0 25px}
+.today-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}
+.today-head h1{font-size:clamp(34px,6vw,48px);letter-spacing:-.06em;margin:2px 0}
+.today-head p{margin:0;color:var(--muted);font-size:14px}
+.eyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:var(--muted)}
+.today-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.today-card{min-height:245px;border:1px solid var(--line);border-radius:22px;padding:22px;background:var(--card);display:flex;flex-direction:column;align-items:flex-start}
+.today-review{background:linear-gradient(145deg,color-mix(in srgb,var(--green) 10%,var(--card)),var(--card) 70%)}
+.today-new{background:linear-gradient(145deg,color-mix(in srgb,#bd9a57 12%,var(--card)),var(--card) 70%)}
+.today-card-top{display:flex;align-items:center;gap:9px}
+.today-icon{width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--green) 14%,var(--card));color:var(--green);font-size:18px}
+.today-kicker{font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--muted)}
+.today-card>strong{font-size:clamp(46px,7vw,66px);letter-spacing:-.07em;line-height:1;margin-top:24px}
+.today-card h2{font-size:17px;margin:6px 0}
+.today-card p{color:var(--muted);font-size:13px;margin:0 0 18px;max-width:440px}
+.today-link,.text-btn{border:0;background:none;color:var(--green);font-size:12px;font-weight:800;padding:0;margin-top:auto}
+.today-link span{font-size:17px;margin-left:5px}
+.today-section{margin-top:30px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px}
+.section-title h2{font-size:20px;letter-spacing:-.035em;margin:4px 0 0}
+.today-due-list{display:grid;gap:7px}
+.today-due-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.today-due-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex:0 0 auto}
+.today-due-item.over .today-due-dot{background:var(--red)}
+.today-due-name{font-size:13px;font-weight:750;flex:1;min-width:0}
+.today-due-date{font-size:11px;color:var(--muted);white-space:nowrap}
+.today-empty{padding:24px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px}
+.today-note{display:flex;align-items:center;gap:14px;margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.note-mark{font-size:28px;color:var(--green)}
+.today-note b{font-size:13px}.today-note p{font-size:12px;color:var(--muted);margin:2px 0 0}
+@media(max-width:700px){.top{gap:8px}.nav{overflow-x:auto;scrollbar-width:none}.nav button{white-space:nowrap;flex:0 0 auto;padding:9px 11px}.today-grid{grid-template-columns:1fr}.today-card{min-height:210px;padding:18px}.today-head{align-items:center}.today-due-date{display:none}.today-note{align-items:flex-start}main,.panel{padding-top:22px}}
 </style>
 </head><body>
 <div id="profileScreen" class="overlay" hidden><div class="profiles"><h1>Wer lernt gerade?</h1><div id="profileGrid" class="profile-grid"></div><button id="manageProfiles" class="manage">Profile verwalten</button></div></div>
 
-<header class="top"><div class="logo">۞</div><nav class="nav"><button class="active" data-view="plan">Wiederholungsplan</button><button data-view="overview">Übersicht</button><button data-view="friends">Freunde</button><button data-view="calendar">Kalender</button></nav><div class="actions"><button id="themeBtn" class="btn round">◐</button><button id="profileBtn" class="round profileBtn">?</button></div></header>
+<header class="top"><div class="logo">۞</div><nav class="nav"><button class="active" data-view="today">Heute</button><button data-view="plan">Wiederholungsplan</button><button data-view="friends">Community</button><button data-view="overview">Fortschritt</button><button data-view="calendar">Kalender</button></nav><div class="actions"><button id="themeBtn" class="btn round">◐</button><button id="profileBtn" class="round profileBtn">?</button></div></header>
 
+<section id="todayPanel" class="panel">
+  <div class="today-head"><div><div class="eyebrow">DEIN LERNPLAN</div><h1>Heute</h1><p id="todayDate"></p></div><button id="todayAdd" class="btn primary">+ Lerneinheit</button></div>
+  <div class="today-grid">
+    <article class="today-card today-review"><div class="today-card-top"><span class="today-icon">↻</span><span class="today-kicker">WIEDERHOLUNG</span></div><strong id="todayDueCount">0</strong><h2>Einträge fällig</h2><p id="todayDueMeta">Dein Wiederholungsplan ist aktuell.</p><button class="today-link" data-go="plan">Zum Wiederholungsplan <span>→</span></button></article>
+    <article class="today-card today-new"><div class="today-card-top"><span class="today-icon">✦</span><span class="today-kicker">NEUES LERNEN</span></div><strong id="todayNewCount">—</strong><h2>Neue Lerneinheit</h2><p>Trage eine neue Sure oder einen eigenen Abschnitt in deinen Lernplan ein.</p><button class="today-link" id="todayNewAction">Lerneinheit hinzufügen <span>→</span></button></article>
+  </div>
+  <section class="today-section"><div class="section-title"><div><div class="eyebrow">ALS NÄCHSTES</div><h2>Deine fälligen Wiederholungen</h2></div><button class="text-btn" data-go="plan">Alle anzeigen</button></div><div id="todayDueList" class="today-due-list"></div></section>
+  <section class="today-note"><span class="note-mark">۞</span><div><b>Beständigkeit vor Menge.</b><p>Ein klarer, machbarer Tagesplan ist besser als ein überladener, den du morgen schon wieder ignorierst.</p></div></section>
+</section>
 <main id="planPanel">
   <div class="heading">
     <h2 id="countTitle" style="margin:0">0 Einträge im Überblick</h2>
@@ -233,7 +299,7 @@ dialog{border:0;border-radius:18px;background:var(--card);color:var(--text);widt
 
 <section id="calendarPanel" class="panel" hidden><div class="calbar"><button class="btn" data-month="-1">‹ Zurück</button><h2 id="monthTitle"></h2><div><button class="btn" data-month="0">Heute</button> <button class="btn" data-month="1">Weiter ›</button></div></div><p style="color:var(--muted)">Rot: überfällig. Gestrichelt: nächste vorausberechnete Wiederholung.</p><div id="calendar" class="calendar"></div></section>
 
-<dialog id="itemDialog"><div class="dlg-head" id="itemTitle">Sure hinzufügen</div><div class="dlg-body"><div class="field"><label>Sure oder eigener Eintrag</label><input id="surahInput" list="surahList" placeholder="z. B. 67 · Al-Mulk oder eigener Name"><datalist id="surahList"></datalist></div><div class="field"><label>Abschnitt / Notiz</label><input id="sectionInput"></div><div class="field"><label>Zuletzt wiederholt</label><input id="lastInput" type="date"></div><div class="field"><label>Intervall in Tagen</label><input id="intervalInput" type="number" min="1" max="999" value="7"></div><div class="field"><label>Sortier-Nummer (wird nicht angezeigt)</label><input id="sortInput" type="number" step="1" placeholder="z. B. 1"></div></div><div class="dlg-foot"><button class="btn" data-close="itemDialog">Abbrechen</button><button id="saveItem" class="btn primary">Speichern</button></div></dialog>
+<dialog id="itemDialog"><div class="dlg-head" id="itemTitle">Sure hinzufügen</div><div class="dlg-body"><div class="field"><label>Sure oder eigener Eintrag</label><input id="surahInput" list="surahList" placeholder="z. B. 67 · Al-Mulk oder eigener Name"><datalist id="surahList"></datalist></div><div class="field"><label>Abschnitt / Notiz</label><input id="sectionInput"></div><div class="field"><label>Zuletzt wiederholt</label><input id="lastInput" type="date"></div><div class="field"><label>Intervall in Tagen</label><input id="intervalInput" type="number" min="1" max="999" value="7"></div><div class="field" hidden><label>Sortier-Nummer</label><input id="sortInput" type="number" step="1"></div></div><div class="dlg-foot"><button class="btn" data-close="itemDialog">Abbrechen</button><button id="saveItem" class="btn primary">Speichern</button></div></dialog>
 
 <dialog id="profileDialog"><div class="dlg-head">Profil</div><div class="dlg-body"><div class="field"><label>Name</label><input id="profileName" maxlength="30"></div><div class="field"><label>Icon auswählen</label><div id="avatarPicks" class="avatar-picks"></div></div></div><div class="dlg-foot"><button class="btn" data-close="profileDialog">Abbrechen</button><button id="saveProfile" class="btn primary">Speichern</button></div></dialog>
 
@@ -440,32 +506,26 @@ function dueText(item){
 
 // ===== Wiederholungsplan =====
 function renderPlan(){
-  const list=[...items];
+  let list=[...items];
   if(sortDue)list.sort((a,b)=>(a.next||'9999').localeCompare(b.next||'9999'));
   else list.sort((a,b)=>(a.sort_num??1e9)-(b.sort_num??1e9));
   const n=items.length;
   $('#countTitle').textContent=n+' '+(n===1?'Eintrag':'Einträge')+' im Überblick';
   $('#sortBtn').textContent=sortDue?'Eigene Reihenfolge':'Nach Fälligkeit';
   $('#empty').hidden=n>0;
-  $('#cards').innerHTML=list.map(i=>`<article class="card ${status(i)}">
-    <div class="c-main">
-      <h3>${i.num?i.num+'. ':''}${esc(i.name)}</h3>
-      <div class="sub">${esc(i.ar||'')}${i.section?' · '+esc(i.section):''}</div>
-    </div>
-    <div class="c-dates">
-      <div class="due-label ${status(i)}">${dueText(i)}</div>
-      <div>Fällig <b>${fmt(i.next)}</b> · Zuletzt <b>${fmt(i.last)}</b></div>
-    </div>
-    <div class="c-act">
-      <input data-days="${i.id}" type="number" min="1" max="999" value="${i.interval||7}">
+  $('#cards').innerHTML=list.map(i=>`<article class="card ${status(i)}" data-sort-id="${i.id}">
+    <button class="drag-grip" data-drag-grip="${i.id}" title="Reihenfolge ändern" aria-label="Eintrag verschieben">⠿</button>
+    <div class="c-main"><h3>${i.num?i.num+'. ':''}${esc(i.name)}</h3><div class="sub">${esc(i.ar||'')}${i.section?' · '+esc(i.section):''}</div></div>
+    <div class="c-dates"><div class="due-label ${status(i)}">${dueText(i)}</div><div>Fällig <b>${fmt(i.next)}</b> · Zuletzt <b>${fmt(i.last)}</b></div></div>
+    <div class="c-act"><input data-days="${i.id}" type="number" min="1" max="999" value="${i.interval||7}">
       <div class="quick-days">${[1,3,7,14,28].map(d=>`<button class="quick-day ${Number(i.interval)===d?'active':''}" data-quick-days="${d}" data-item="${i.id}">${d}</button>`).join('')}</div>
       <button class="btn primary" data-done="${i.id}">Wiederholt</button>
       <button class="btn icon-btn" data-edit="${i.id}" title="Bearbeiten" aria-label="Bearbeiten">✎</button>
       <button class="btn icon-btn danger" data-delete="${i.id}" title="Löschen" aria-label="Löschen">🗑</button>
-    </div>
-  </article>`).join('');
+    </div></article>`).join('');
+  $$('#cards .drag-grip').forEach(b=>b.disabled=sortDue);
+  renderToday();
 }
-
 // ===== Übersicht =====
 function customKey(){return 'hifz-custom-juz-'+(activeProfile||'none')}
 function getCustomJuz(){try{const a=JSON.parse(localStorage.getItem(customKey())||'[]');return Array.isArray(a)?[...new Set(a.map(Number))].filter(n=>n>=1&&n<=30).sort((x,y)=>x-y):[]}catch(e){return[]}}
@@ -567,13 +627,13 @@ $('#profileBtn').onclick=()=>{$('#profileScreen').hidden=false;renderProfiles()}
 $$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
 
 // ===== Navigation =====
-$$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['plan','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends()});
+$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['today','plan','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends()});
 
 // ===== Einträge =====
 $('#sortBtn').onclick=()=>{sortDue=!sortDue;renderPlan()};
 $('#surahList').innerHTML=SURAHS.map(s=>`<option value="${s.num} · ${esc(s.name)}"></option>`).join('');
 $('#addBtn').onclick=()=>{editing=null;$('#itemTitle').textContent='Sure hinzufügen';$('#surahInput').value='';$('#sectionInput').value='';$('#lastInput').value=TODAY();$('#intervalInput').value=7;$('#sortInput').value='';$('#itemDialog').showModal()};
-$('#saveItem').onclick=async()=>{const raw=$('#surahInput').value.trim();if(!raw)return toast('Bitte einen Namen eingeben.');const n=parseInt(raw),known=SURAHS.find(x=>x.num===n)||SURAHS.find(x=>x.name.toLowerCase()===raw.toLowerCase());const last=$('#lastInput').value||null,interval=Math.max(1,+$('#intervalInput').value||7);const row={id:editing||crypto.randomUUID(),profile_id:activeProfile,num:known?known.num:null,name:known?known.name:raw,ar:known?known.ar:'',ayahs:known?known.ay:null,section:$('#sectionInput').value.trim(),last,interval,next:last?addDays(last,interval):null,sort_num:$('#sortInput').value===''?null:parseInt($('#sortInput').value,10),updated_at:new Date().toISOString()};if(await saveItemRow(row)){$('#itemDialog').close();await reloadAll()}};
+$('#saveItem').onclick=async()=>{const raw=$('#surahInput').value.trim();if(!raw)return toast('Bitte einen Namen eingeben.');const match=raw.match(/^(\\d{1,3})\\s*[·-]\\s*(.+)$/),known=match?SURAHS.find(x=>x.num===Number(match[1])&&x.name.toLowerCase()===match[2].trim().toLowerCase()):SURAHS.find(x=>x.name.toLowerCase()===raw.toLowerCase());const last=$('#lastInput').value||null,interval=Math.max(1,+$('#intervalInput').value||7);const row={id:editing||crypto.randomUUID(),profile_id:activeProfile,num:known?known.num:null,name:known?known.name:raw,ar:known?known.ar:'',ayahs:known?known.ay:null,section:$('#sectionInput').value.trim(),last,interval,next:last?addDays(last,interval):null,sort_num:editing?(items.find(x=>x.id===editing)?.sort_num??null):items.length,updated_at:new Date().toISOString()};if(await saveItemRow(row)){$('#itemDialog').close();await reloadAll()}};
 $('#cards').onclick=async e=>{const quick=e.target.closest('[data-quick-days]');if(quick){const input=$(`[data-days="${quick.dataset.item}"]`);if(input)input.value=quick.dataset.quickDays;quick.closest('.card').querySelectorAll('.quick-day').forEach(b=>b.classList.toggle('active',b===quick));return}const done=e.target.closest('[data-done]'),edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');if(done){const i=items.find(x=>x.id===done.dataset.done),days=Math.max(1,+$(`[data-days="${i.id}"]`).value||7);if(await saveItemRow({...i,last:TODAY(),interval:days,next:addDays(TODAY(),days),updated_at:new Date().toISOString()}))await reloadAll()}if(edit){const i=items.find(x=>x.id===edit.dataset.edit);editing=i.id;$('#itemTitle').textContent='Sure bearbeiten';$('#surahInput').value=i.num?i.num+' · '+i.name:i.name;$('#sectionInput').value=i.section||'';$('#lastInput').value=i.last||'';$('#intervalInput').value=i.interval||7;$('#sortInput').value=i.sort_num??'';$('#itemDialog').showModal()}if(del&&confirm('Eintrag löschen?')){await db.from('hifz_items').delete().eq('id',del.dataset.delete);await reloadAll()}};
 
 // ===== Übersicht: Markieren & Ansicht =====
@@ -811,6 +871,48 @@ renderCalendar=function(){
     d.insertAdjacentHTML('beforeend',`<span class="pg-badge ${cls}" title="${txt} Seiten zu wiederholen">📖 ${txt}<small>S.</small></span>`);
   });
 };
+
+
+/* ===== Tagesansicht & Reihenfolge ===== */
+function renderToday(){
+  const today=TODAY(),due=items.filter(i=>i.next&&i.next<=today).sort((a,b)=>(a.next||'').localeCompare(b.next||''));
+  const d=fromISO(today);
+  $('#todayDate').textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  $('#todayDueCount').textContent=due.length;
+  $('#todayDueMeta').textContent=due.length?due.filter(i=>i.next<today).length+' überfällig · '+due.filter(i=>i.next===today).length+' heute fällig':'Dein Wiederholungsplan ist aktuell.';
+  $('#todayNewCount').textContent=items.length;
+  $('#todayDueList').innerHTML=due.length?due.slice(0,6).map(i=>'<div class="today-due-item '+(i.next<today?'over':'')+'"><span class="today-due-dot"></span><span class="today-due-name">'+esc(i.name)+'</span><span class="today-due-date">'+(i.next<today?dueText(i):'Heute fällig')+'</span></div>').join(''):'<div class="today-empty">Keine Wiederholungen fällig. Nutze die Zeit für neue memorierte Abschnitte.</div>';
+}
+$('#todayAdd').onclick=()=>$('#addBtn').click();
+$('#todayNewAction').onclick=()=>$('#addBtn').click();
+$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.nav [data-view="'+b.dataset.go+'"]')?.click()));
+let reorderId=null,reorderTimer=null,reorderPointer=null;
+$('#cards').addEventListener('pointerdown',e=>{
+  const grip=e.target.closest('[data-drag-grip]');if(!grip||sortDue)return;
+  const card=grip.closest('[data-sort-id]');if(!card)return;
+  reorderPointer=e.pointerId;reorderId=card.dataset.sortId;
+  reorderTimer=setTimeout(()=>{card.classList.add('dragging-card');try{grip.setPointerCapture(e.pointerId)}catch(_){}},180);
+});
+$('#cards').addEventListener('pointermove',e=>{
+  if(reorderId===null||e.pointerId!==reorderPointer)return;
+  const card=$('#cards [data-sort-id="'+reorderId+'"]');if(!card||!card.classList.contains('dragging-card'))return;
+  e.preventDefault();
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#cards [data-sort-id]');
+  $('#cards .drop-target').forEach(x=>x.classList.remove('drop-target'));
+  if(target&&target!==card){target.classList.add('drop-target');const r=target.getBoundingClientRect();if(e.clientY>r.top+r.height/2)target.after(card);else target.before(card)}
+},{passive:false});
+async function finishReorder(e){
+  clearTimeout(reorderTimer);if(reorderId===null||e.pointerId!==reorderPointer)return;
+  const id=reorderId;reorderId=null;reorderPointer=null;
+  const card=$('#cards [data-sort-id="'+id+'"]');if(!card||!card.classList.contains('dragging-card'))return;
+  card.classList.remove('dragging-card');$('#cards .drop-target').forEach(x=>x.classList.remove('drop-target'));
+  const ids=$('#cards [data-sort-id]').map(x=>x.dataset.sortId);
+  setSync('Reihenfolge wird gespeichert …');
+  for(let n=0;n<ids.length;n++){const item=items.find(x=>x.id===ids[n]);if(item&&item.sort_num!==n){const {error}=await db.from('hifz_items').update({sort_num:n}).eq('id',item.id);if(error){toast('Reihenfolge konnte nicht gespeichert werden: '+error.message);setSync('Fehler','err');await reloadAll();return}item.sort_num=n}}
+  items.sort((a,b)=>(a.sort_num??1e9)-(b.sort_num??1e9));setSync('Reihenfolge gespeichert','ok');
+}
+$('#cards').addEventListener('pointerup',finishReorder);
+$('#cards').addEventListener('pointercancel',e=>{clearTimeout(reorderTimer);if(reorderId!==null){reorderId=null;reorderPointer=null;renderPlan()}});
 
 loadProfiles();
 </script></body></html>
