@@ -673,7 +673,8 @@ $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='da
 
 // ===== Freunde & Wettkampf =====
 let frMode=localStorage.getItem('hifz-fr-mode')||'hifz',frData=null,frTimer=null;
-const FR_MODES={hifz:{t:'Am meisten auswendig',icon:'📖'},week:{t:'Fleiß der Woche',icon:'🔥'}};\nif(!FR_MODES[frMode])frMode='hifz';
+const FR_MODES={hifz:{t:'Am meisten auswendig',icon:'📖'},week:{t:'Fleiß der Woche',icon:'🔥'}};
+if(!FR_MODES[frMode])frMode='hifz';
 
 async function loadFriends(){
   const box=$('#friendsBox');
