@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20261231-10';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20261231-11';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -620,6 +620,7 @@ updateThemeButton();
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hifz-theme',t);updateThemeButton()};
 
 // ===== Community =====
+function canComment(){const p=profiles.find(p=>p.id===activeProfile);return String(p?.name||'').trim().toLocaleLowerCase('de-DE')!=='chaymae'}
 function renderFriends(){const box=$('#friendsBox');if(!box)return;box.innerHTML='<div class="pagehead"><div><div class="eyebrow">GEMEINSAM LERNEN</div><h1>Community</h1><p>Neue Lernaktivitäten deiner Lernpartner.</p></div></div><article class="card-surface"><div class="section-title"><h2>Aktivitäten</h2></div><div id="communityFeed"></div></article>';loadCommunityActivity()}
 $('#friendsBox').onclick=async e=>{
  const reaction=e.target.closest('[data-react]');
@@ -627,7 +628,7 @@ $('#friendsBox').onclick=async e=>{
  const toggle=e.target.closest('[data-comment-toggle]');
  if(toggle){const section=$('[data-comments-key="'+toggle.dataset.activity+'"]');if(section)section.hidden=!section.hidden;return}
  const send=e.target.closest('[data-comment-send]');
- if(send){const key=send.dataset.commentSend,input=$('[data-comment-input="'+key+'"]'),comment=input?.value.trim();if(!comment)return;if(comment.length>500)return toast('Maximal 500 Zeichen.');send.disabled=true;const {error}=await db.from('community_comments').insert({activity_key:key,profile_id:activeProfile,comment});send.disabled=false;if(error)return toast('Kommentar konnte nicht gespeichert werden: '+error.message);await loadCommunityActivity();const section=$('[data-comments-key="'+key+'"]');if(section)section.hidden=false;toast('Kommentar veröffentlicht.')}
+ if(send){if(!canComment())return toast('Dieser Account kann keine Kommentare veröffentlichen.');const key=send.dataset.commentSend,input=$('[data-comment-input="'+key+'"]'),comment=input?.value.trim();if(!comment)return;if(comment.length>500)return toast('Maximal 500 Zeichen.');send.disabled=true;const {error}=await db.from('community_comments').insert({activity_key:key,profile_id:activeProfile,comment});send.disabled=false;if(error)return toast('Kommentar konnte nicht gespeichert werden: '+error.message);await loadCommunityActivity();const section=$('[data-comments-key="'+key+'"]');if(section)section.hidden=false;toast('Kommentar veröffentlicht.')}
 };
 function activityKeyForSurah(profileId,surahNum){return 'surah_'+profileId+'_'+surahNum}
 function activityTimeLabel(value){const raw=String(value||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return 'Unbekanntes Datum';const days=diffDays(raw,TODAY());if(days<=0)return 'Heute';if(days===1)return 'Gestern';if(days<7)return 'Vor '+days+' Tagen';if(days<14)return 'Letzte Woche';if(days<30)return 'Vor '+Math.floor(days/7)+' Wochen';return fmt(raw)}
@@ -713,7 +714,7 @@ async function loadCommunityActivity(){
   const myReaction=reactions.find(r=>r.activity_key===x.activity_key&&r.profile_id===activeProfile)?.reaction;
   const reactionDefs=[['heart','♡'],['mashallah','Mashallah'],['encourage','Weiter so'],['takbir','Allahu akbar']];
   const reactionHtml=reactionDefs.map(([kind,label])=>{const count=reactions.filter(r=>r.activity_key===x.activity_key&&r.reaction===kind).length;return '<button class="feed-reaction'+(myReaction===kind?' selected':'')+'" data-react="'+kind+'" data-activity="'+x.activity_key+'" aria-pressed="'+(myReaction===kind)+'">'+label+(count?' · '+count:'')+'</button>'}).join('');
-  return '<article class="feed-row'+(featured?' activity-featured activity-'+x.kind:'')+'" data-activity-card="'+x.activity_key+'"><div class="f-av">'+avatarMarkup(x.profiles?.avatar||'cat')+'</div><div class="feed-content"><b>'+name+'</b><p>'+desc+'</p><small>'+date+' · '+detail+'</small><div class="feed-actions"><div class="feed-reactions">'+reactionHtml+'</div><button class="feed-comment-toggle" data-comment-toggle data-activity="'+x.activity_key+'">Kommentieren · '+own.length+'</button></div><div class="activity-comments" data-comments-key="'+x.activity_key+'" hidden>'+(own.length?own.map(c=>'<div class="activity-comment"><b>'+esc(c.profiles?.name||'Lernpartner')+'</b>'+esc(c.comment)+'</div>').join(''):'<div class="activity-comment" style="color:var(--muted)">Noch keine Kommentare.</div>')+'<div class="activity-comment-form"><input data-comment-input="'+x.activity_key+'" maxlength="500" placeholder="Kommentar schreiben …"><button data-comment-send="'+x.activity_key+'">Senden</button></div></div></div></article>'
+  return '<article class="feed-row'+(featured?' activity-featured activity-'+x.kind:'')+'" data-activity-card="'+x.activity_key+'"><div class="f-av">'+avatarMarkup(x.profiles?.avatar||'cat')+'</div><div class="feed-content"><b>'+name+'</b><p>'+desc+'</p><small>'+date+' · '+detail+'</small><div class="feed-actions"><div class="feed-reactions">'+reactionHtml+'</div><button class="feed-comment-toggle" data-comment-toggle data-activity="'+x.activity_key+'">'+(canComment()?'Kommentieren · ':'Kommentare · ')+own.length+'</button></div><div class="activity-comments" data-comments-key="'+x.activity_key+'" hidden>'+(own.length?own.map(c=>'<div class="activity-comment"><b>'+esc(c.profiles?.name||'Lernpartner')+'</b>'+esc(c.comment)+'</div>').join(''):'<div class="activity-comment" style="color:var(--muted)">Noch keine Kommentare.</div>')+(canComment()?'<div class="activity-comment-form"><input data-comment-input="'+x.activity_key+'" maxlength="500" placeholder="Kommentar schreiben …"><button data-comment-send="'+x.activity_key+'">Senden</button></div>':'')+'</div></div></article>'
  };
  f.innerHTML=visible.length?buckets.filter(b=>b.items.length).map(b=>'<section class="community-period"><h3>'+b.title+'</h3><div class="community-period-feed">'+b.items.map(renderActivity).join('')+'</div></section>').join(''):'<div class="empty">Noch keine Aktivitäten. Neue Lernfortschritte und erreichte Meilensteine erscheinen hier.</div>';
 }
