@@ -254,11 +254,12 @@ main,.panel{max-width:1180px;padding:30px clamp(16px,4vw,48px) 120px}
 .note-mark{font-size:28px;color:var(--green)}
 .today-note b{font-size:13px}.today-note p{font-size:12px;color:var(--muted);margin:2px 0 0}
 @media(max-width:700px){.top{gap:8px}.nav{overflow-x:auto;scrollbar-width:none}.nav button{white-space:nowrap;flex:0 0 auto;padding:9px 11px}.today-grid{grid-template-columns:1fr}.today-card{min-height:210px;padding:18px}.today-head{align-items:center}.today-due-date{display:none}.today-note{align-items:flex-start}main,.panel{padding-top:22px}}
+.notification-count{position:absolute;top:-3px;right:-3px;background:#c9362d;color:white;border-radius:20px;min-width:16px;height:16px;font-size:10px;display:grid;place-items:center}.card-surface{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;color:var(--text)}.new-goal{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.new-goal h2{margin:4px 0;font-size:22px}.new-goal p{margin:0;color:var(--muted);font-size:13px}.goal-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.goal-controls input,.goal-controls select{max-width:110px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}.new-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.new-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.new-stat b{display:block;font-size:25px}.new-stat span{font-size:12px;color:var(--muted);font-weight:700}.new-chart{display:grid;grid-template-columns:repeat(15,minmax(20px,1fr));gap:6px;align-items:end;min-height:145px;padding:8px 0}.chart-day{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0;height:130px}.chart-bar{width:100%;max-width:28px;min-height:2px;background:var(--green);border-radius:6px 6px 2px 2px}.chart-day small{font-size:9px;color:var(--muted)}.chart-day b{font-size:9px}.new-history-row,.feed-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.new-history-row:last-child,.feed-row:last-child{border-bottom:0}.feed-row p{margin:2px 0;font-size:13px}.feed-row small{color:var(--muted)}.new-friend-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.new-friend-row b{display:block}.new-friend-row small{color:var(--muted)}.new-friend-row strong{text-align:right}.drag-grip{touch-action:none;cursor:grab}.drag-grip:active{cursor:grabbing}@media(max-width:700px){.new-chart{grid-template-columns:repeat(10,minmax(20px,1fr))}.goal-controls{width:100%}.goal-controls select,.goal-controls input{flex:1}}
 </style>
 </head><body>
 <div id="profileScreen" class="overlay" hidden><div class="profiles"><h1>Wer lernt gerade?</h1><div id="profileGrid" class="profile-grid"></div><button id="manageProfiles" class="manage">Profile verwalten</button></div></div>
 
-<header class="top"><div class="logo">۞</div><nav class="nav"><button class="active" data-view="today">Heute</button><button data-view="plan">Wiederholungsplan</button><button data-view="friends">Community</button><button data-view="overview">Fortschritt</button><button data-view="calendar">Kalender</button></nav><div class="actions"><button id="themeBtn" class="btn round">◐</button><button id="profileBtn" class="round profileBtn">?</button></div></header>
+<header class="top"><div class="logo">۞</div><nav class="nav"><button class="active" data-view="today">Heute</button><button data-view="plan">Wiederholung</button><button data-view="new">Neu auswendig</button><button data-view="friends">Community</button><button data-view="overview">Fortschritt</button><button data-view="calendar">Kalender</button></nav><div class="actions"><button id="notificationsBtn" class="btn round" title="Benachrichtigungen">♧<span id="notificationCount" class="notification-count" hidden></span></button><button id="themeBtn" class="btn round">◐</button><button id="profileBtn" class="round profileBtn">?</button></div></header>
 
 <section id="todayPanel" class="panel">
   <div class="today-head"><div><div class="eyebrow">DEIN LERNPLAN</div><h1>Heute</h1><p id="todayDate"></p></div><button id="todayAdd" class="btn primary">+ Lerneinheit</button></div>
@@ -267,7 +268,7 @@ main,.panel{max-width:1180px;padding:30px clamp(16px,4vw,48px) 120px}
     <article class="today-card today-new"><div class="today-card-top"><span class="today-icon">✦</span><span class="today-kicker">NEUES LERNEN</span></div><strong id="todayNewCount">—</strong><h2>Neue Lerneinheit</h2><p>Trage eine neue Sure oder einen eigenen Abschnitt in deinen Lernplan ein.</p><button class="today-link" id="todayNewAction">Lerneinheit hinzufügen <span>→</span></button></article>
   </div>
   <section class="today-section"><div class="section-title"><div><div class="eyebrow">ALS NÄCHSTES</div><h2>Deine fälligen Wiederholungen</h2></div><button class="text-btn" data-go="plan">Alle anzeigen</button></div><div id="todayDueList" class="today-due-list"></div></section>
-  <section class="today-note"><span class="note-mark">۞</span><div><b>Beständigkeit vor Menge.</b><p>Ein klarer, machbarer Tagesplan ist besser als ein überladener, den du morgen schon wieder ignorierst.</p></div></section>
+  
 </section>
 <main id="planPanel" hidden>
   <div class="heading">
@@ -293,6 +294,16 @@ main,.panel{max-width:1180px;padding:30px clamp(16px,4vw,48px) 120px}
   <div id="juzGrid" class="juz-grid"></div>
 </section>
 
+<section id="newPanel" class="panel" hidden>
+<div class="pagehead"><div><div class="eyebrow">DEIN TÄGLICHER HIFẒ</div><h1>Neu auswendig</h1><p>Deine neuen Verse, Seiten und dein täglicher Fortschritt.</p></div><button id="newAddBtn" class="btn primary">+ Lernabschnitt eintragen</button></div>
+<div class="new-goal card-surface"><div><div class="eyebrow">TÄGLICHES ZIEL</div><h2 id="goalSummary">5 Verse pro Tag</h2><p>Lege fest, wie viel du täglich neu lernen möchtest.</p></div><div class="goal-controls"><select id="goalUnit"><option value="verses">Verse</option><option value="pages">Seiten</option></select><input id="goalAmount" type="number" min="0.1" step="0.1" value="5"><button id="saveGoal" class="btn primary">Ziel speichern</button></div></div>
+<div class="new-stats" id="newStats"></div>
+<article class="card-surface"><div class="section-title"><div><div class="eyebrow">VERLAUF</div><h2>Neu gelernt pro Tag</h2></div><span class="muted tiny">Letzte 30 Tage</span></div><div id="newChart" class="new-chart"></div></article>
+<article class="card-surface"><div class="section-title"><div><div class="eyebrow">GEMEINSAM LERNEN</div><h2>Dein Vergleich mit Freunden</h2></div></div><div id="newFriends"></div></article>
+<article class="card-surface"><div class="section-title"><div><div class="eyebrow">DEINE EINTRÄGE</div><h2>Zuletzt auswendig gelernt</h2></div></div><div id="newHistory"></div></article></section>
+<dialog id="memorizeDialog"><div class="dlg-head">Neuen Lernabschnitt eintragen</div><div class="dlg-body"><div class="field"><label>Sure</label><select id="memorizeSurah"></select></div><div class="field"><label>Von Vers</label><input id="memorizeFrom" type="number" min="1" value="1"></div><div class="field"><label>Bis Vers</label><input id="memorizeTo" type="number" min="1" value="5"></div><div class="field"><label>Gelernte Seiten (optional)</label><input id="memorizePages" type="number" min="0" step="0.1" placeholder="Wird sonst geschätzt"></div><div class="field"><label>Datum</label><input id="memorizeDate" type="date"></div></div><div class="dlg-foot"><button class="btn" data-close="memorizeDialog">Abbrechen</button><button id="saveMemorize" class="btn primary">Speichern</button></div></dialog>
+<dialog id="commentDialog"><div class="dlg-head">Sure abgeschlossen</div><div class="dlg-body"><p id="commentSurahTitle"></p><div class="field"><label>Kommentar (optional)</label><input id="surahCommentInput" maxlength="500" placeholder="Wie lief das Auswendiglernen?"></div></div><div class="dlg-foot"><button class="btn" data-close="commentDialog">Ohne Kommentar</button><button id="saveSurahComment" class="btn primary">Kommentar teilen</button></div></dialog>
+<dialog id="notificationsDialog"><div class="dlg-head">Benachrichtigungen</div><div class="dlg-body"><p class="muted">Hinweise zu fälligen Wiederholungen und neuen Suren deiner Lernpartner.</p><div class="field"><button id="enableNotifications" class="btn">Browser-Benachrichtigungen aktivieren</button></div><div id="notificationList"></div></div><div class="dlg-foot"><button class="btn primary" data-close="notificationsDialog">Schließen</button></div></dialog>
 <section id="friendsPanel" class="panel" hidden>
   <div id="friendsBox"></div>
 </section> 
@@ -487,9 +498,10 @@ function setSync(t,c=''){const e=$('#syncState');e.textContent=t;e.className='sy
 function avatarMarkup(k){return `<img src="${AVATARS[k]||AVATARS.cat}" alt="">`}
 
 async function loadProfiles(){const {data,error}=await db.from('profiles').select('*').order('created_at');if(error)return toast(error.message);profiles=data||[];if(activeProfile&&!profiles.some(p=>p.id===activeProfile)){activeProfile=null;localStorage.removeItem('hifz-active-profile')}renderProfiles();if(activeProfile){setProfileIcon();subscribe();await reloadAll()}else $('#profileScreen').hidden=false}
-async function reloadAll(){if(!activeProfile)return;const [a,b]=await Promise.all([db.from('hifz_items').select('*').eq('profile_id',activeProfile),db.from('overview_marks').select('surah_num').eq('profile_id',activeProfile)]);if(a.error||b.error)return setSync('Synchronisierung fehlgeschlagen','err');items=a.data||[];marks=new Set((b.data||[]).map(x=>x.surah_num));renderAll();setSync('Auf allen Geräten aktuell','ok')}
+let memorizationLogs=[],dailyGoal={unit:'verses',amount:5},notificationRows=[];
+async function reloadAll(){if(!activeProfile)return;const [a,b,c,d,e]=await Promise.all([db.from('hifz_items').select('*').eq('profile_id',activeProfile),db.from('overview_marks').select('surah_num').eq('profile_id',activeProfile),db.from('memorization_logs').select('*').eq('profile_id',activeProfile).order('learned_on',{ascending:false}),db.from('memorization_goals').select('*').eq('profile_id',activeProfile).maybeSingle(),db.from('hifz_notifications').select('*').eq('profile_id',activeProfile).order('created_at',{ascending:false}).limit(30)]);if(a.error||b.error||c.error||d.error||e.error)return setSync('Synchronisierung fehlgeschlagen','err');items=a.data||[];marks=new Set((b.data||[]).map(x=>x.surah_num));memorizationLogs=c.data||[];dailyGoal=d.data||dailyGoal;notificationRows=e.data||[];renderAll();renderNewMemorization();renderNotifications();checkDailyReminder();setSync('Auf allen Geräten aktuell','ok')}
 function queueReload(){clearTimeout(reloadTimer);reloadTimer=setTimeout(reloadAll,120)}
-function subscribe(){if(channel)db.removeChannel(channel);channel=db.channel('hifz-'+activeProfile).on('postgres_changes',{event:'*',schema:'public',table:'hifz_items',filter:'profile_id=eq.'+activeProfile},queueReload).on('postgres_changes',{event:'*',schema:'public',table:'overview_marks',filter:'profile_id=eq.'+activeProfile},queueReload).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},loadProfiles).subscribe()}
+function subscribe(){if(channel)db.removeChannel(channel);channel=db.channel('hifz-'+activeProfile).on('postgres_changes',{event:'*',schema:'public',table:'hifz_items',filter:'profile_id=eq.'+activeProfile},queueReload).on('postgres_changes',{event:'*',schema:'public',table:'overview_marks',filter:'profile_id=eq.'+activeProfile},queueReload).on('postgres_changes',{event:'*',schema:'public',table:'memorization_logs',filter:'profile_id=eq.'+activeProfile},queueReload).on('postgres_changes',{event:'*',schema:'public',table:'memorization_goals',filter:'profile_id=eq.'+activeProfile},queueReload).on('postgres_changes',{event:'*',schema:'public',table:'hifz_notifications',filter:'profile_id=eq.'+activeProfile},queueReload).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},loadProfiles).subscribe()}
 function renderProfiles(){const managing=$('#manageProfiles').dataset.on==='1';$('#profileGrid').innerHTML=profiles.map(p=>`<div><button class="profile-tile" data-profile="${p.id}"><div class="avatar">${avatarMarkup(p.avatar)}</div><span>${esc(p.name)}</span></button>${managing?`<div class="profile-actions"><button data-edit-profile="${p.id}">Bearbeiten</button><button data-delete-profile="${p.id}">Löschen</button></div>`:''}</div>`).join('')+`<button class="profile-tile" data-add-profile><div class="avatar add-avatar">+</div><span>Profil hinzufügen</span></button>`}
 function setProfileIcon(){const p=profiles.find(x=>x.id===activeProfile);$('#profileBtn').innerHTML=p?avatarMarkup(p.avatar):'?'}
 async function chooseProfile(id){activeProfile=id;localStorage.setItem('hifz-active-profile',id);$('#profileScreen').hidden=true;setProfileIcon();subscribe();await reloadAll()}
@@ -627,7 +639,7 @@ $('#profileBtn').onclick=()=>{$('#profileScreen').hidden=false;renderProfiles()}
 $$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
 
 // ===== Navigation =====
-$$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['today','plan','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends()});
+$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['today','plan','new','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends();if(v==='new')renderNewMemorization()});
 
 // ===== Einträge =====
 $('#sortBtn').onclick=()=>{sortDue=!sortDue;renderPlan()};
@@ -704,95 +716,11 @@ function friendStats(){
   });
 }
 
-function renderFriends(){
-  const box=$('#friendsBox');
-  if(!frData)return;
-  if(!profiles.length){box.innerHTML='<div class="empty">Noch keine Profile vorhanden.</div>';return}
+function renderFriends(){const box=$('#friendsBox');if(!frData)return;const list=friendStats().sort((a,b)=>b.pages-a.pages);box.innerHTML='<div class="pagehead"><div><div class="eyebrow">GEMEINSAM BESTÄNDIG</div><h1>Deine Community</h1><p>Lernfortschritt und neue Suren deiner Lernpartner.</p></div></div><div class="new-stats">'+list.map(x=>'<div class="new-stat"><b>'+nf(x.pages,1)+' S.</b><span>'+esc(x.p.name)+' · '+x.surahs+' Suren</span></div>').join('')+'</div><article class="card-surface"><div class="section-title"><h2>Aktivitäten</h2></div><div id="communityFeed"></div></article><article class="card-surface"><div class="section-title"><h2>Kommentare zu abgeschlossenen Suren</h2></div><div id="communityComments"></div></article>';loadCommunityActivity()}
+$('#friendsBox').onclick=e=>{};
 
-  const M={
-    hifz:{score:s=>s.pages,g:s=>s.pages,val:s=>nf(s.pct,1)+' %',sub:s=>nf(s.pages,1)+' Seiten',unit:d=>nf(d,1)+' Seiten',title:'🏁 Das große Ḥifẓ-Rennen',
-      lead:s=>`mit ${nf(s.pct,1)} % vom Qurʾān`},
-    green:{score:s=>s.ok+s.greenPct/1000,g:s=>s.ok,val:s=>s.ok+' 🌿',sub:s=>nf(s.greenPct,0)+' % grün',unit:d=>d+(d===1?' grüner Eintrag':' grüne Einträge'),title:'🌿 Wer hält seinen Garten grün?',
-      lead:s=>`mit ${s.ok} im Rhythmusen Einträgen`},
-    week:{score:s=>s.week,g:s=>s.week,val:s=>s.week+'×',sub:()=>'in 7 Tagen',unit:d=>d+(d===1?' Wiederholung':' Wiederholungen'),title:'🔥 Der Wochen-Sprint',
-      lead:s=>`mit ${s.week} Wiederholungen diese Woche`}
-  }[frMode];
-
-  const list=friendStats().map(s=>({...s,score:M.score(s)})).sort((a,b)=>b.score-a.score||a.p.name.localeCompare(b.p.name));
-  const max=Math.max(0,...list.map(s=>s.score));
-  const lead=list[0];
-  const fav=p=>`<div class="f-av">${avatarMarkup(p.avatar)}</div>`;
-
-  // Podest
-  const top=list.slice(0,3);
-  const pod=(s,i)=>`<div class="pod p${i+1}"><div class="pod-av">${i===0&&s.score>0?'<div class="crown">👑</div>':''}${fav(s.p)}</div><div class="pod-name">${esc(s.p.name)}</div><div class="pod-val">${M.val(s)}</div><div class="pod-step">${['🥇','🥈','🥉'][i]}</div></div>`;
-  const podium=[1,0,2].filter(i=>top[i]).map(i=>pod(top[i],i)).join('');
-  const leadText=max>0?`✨ ${esc(lead.p.name)} führt ${M.lead(lead)}!`:'Noch alles offen – wer legt zuerst los? 🚀';
-
-  // Rennbahn
-  const race=list.map(s=>{
-    const f=max>0?s.score/max:0,me=s.p.id===activeProfile;
-    return `<div class="lane ${me?'me':''}"><div class="lane-fill" style="width:calc(${f} * (100% - 84px) + 42px)"></div><div class="runner ${f>.55?'flip':''}" style="left:calc(${f} * (100% - 84px) + 4px)">${fav(s.p)}<span>${esc(s.p.name)} · ${M.val(s)}</span></div></div>`;
-  }).join('');
-
-  // Auszeichnungen
-  const AW=[
-    {em:'👑',t:'Ḥāfiẓ-Krone',d:'Meiste Seiten auswendig',v:s=>s.pages,f:v=>nf(v,1)+' Seiten'},
-    {em:'✓',t:'Plan im Rhythmus',d:'Anteil der Einträge ohne Überfälligkeit',v:s=>s.its?s.greenPct:0,f:v=>nf(v,0)+' % nicht überfällig'},
-    {em:'🔥',t:'Fleißbiene',d:'Meiste Wiederholungen in 7 Tagen',v:s=>s.week,f:v=>v+'× wiederholt'},
-    {em:'🧩',t:'Ǧuzʾ-Sammler',d:'Meiste komplette Ǧuzʾ',v:s=>s.juz,f:v=>v+' Ǧuzʾ komplett'},
-    {em:'🌙',t:'ʿAmma-Champion',d:'Meiste Suren aus Ǧuzʾ ʿAmma',v:s=>s.amma,f:v=>v+' / 37 Suren'},
-    {em:'📚',t:'Großer Plan',d:'Meiste Einträge im Wiederholungsplan',v:s=>s.its,f:v=>v+' Einträge'}
-  ];
-  const awards=AW.map(a=>{
-    const best=Math.max(0,...list.map(a.v));
-    const w=best>0?list.filter(s=>Math.abs(a.v(s)-best)<1e-9):[];
-    return `<div class="award ${w.length?'':'free'}"><div class="em">${a.em}</div><div><b>${a.t}</b><div class="who">${w.length?w.map(s=>`${fav(s.p)}${esc(s.p.name)}`).join(' '):'Noch frei – schnapp sie dir!'}</div><div class="det">${w.length?a.f(best):a.d}</div></div></div>`;
-  }).join('');
-
-  // Rangliste
-  const rows=list.map((s,i)=>{
-    const me=s.p.id===activeProfile;
-    let gap='';
-    if(i>0){const d=M.g(list[i-1])-M.g(s);gap=d>0?`Noch ${M.unit(d)} bis Platz ${i} 💪`:`Gleichauf mit Platz ${i}`}
-    else if(max>0)gap='Spitzenreiter 🏆';
-    const bar=frMode==='green'
-      ?(s.its?[['ok','var(--green)'],['today','var(--yellow)'],['over','var(--red)'],['none','var(--none)']].map(([k,c])=>`<i style="width:${s[k]/s.its*100}%;background:${c}"></i>`).join(''):'')
-      :`<i style="width:${frMode==='hifz'?Math.min(100,s.pct):(s.its?s.week/s.its*100:0)}%;background:var(--green)"></i>`;
-    return `<div class="rank-row ${me?'me':''}">
-      <div class="rank-no">${i<3&&s.score>0?['🥇','🥈','🥉'][i]:i+1}</div>
-      ${fav(s.p)}
-      <div>
-        <div class="rank-name">${esc(s.p.name)}${me?'<span class="me-tag">Du</span>':''}</div>
-        <div class="chips"><span class="chip">${s.surahs} Suren</span><span class="chip">${s.juz} Ǧuzʾ</span><span class="chip">${s.ok} grün</span>${s.over?`<span class="chip warn">${s.over} überfällig</span>`:''}</div>
-        <div class="rbar">${bar}</div>
-        <div class="gap-note">${gap}</div>
-      </div>
-      <div class="rank-val">${M.val(s)}<small>${M.sub(s)}</small></div>
-    </div>`;
-  }).join('');
-
-  box.innerHTML=`
-    <div class="fr-hero">
-      <div class="fr-stars"></div>
-      <h2>🏆 Ḥifẓ-Wettkampf</h2>
-      <p>Gemeinsam auswendig lernen – wer liegt vorne?</p>
-      <div class="switch">${Object.entries(FR_MODES).map(([k,m])=>`<button data-fr="${k}" class="${k===frMode?'active':''}">${m.icon} ${m.t}</button>`).join('')}</div>
-      <div class="fr-lead">${leadText}</div>
-      <div class="podium">${podium}</div>
-    </div>
-    <div class="fr-sec"><h3>${M.title}</h3>${race}</div>
-    <div class="fr-sec"><h3>🎖️ Auszeichnungen</h3><div class="awards">${awards}</div></div>
-    <div class="fr-sec"><h3>📋 Rangliste</h3>${rows}</div>`;
-}
-
-$('#friendsBox').onclick=e=>{const b=e.target.closest('[data-fr]');if(!b)return;frMode=b.dataset.fr;localStorage.setItem('hifz-fr-mode',frMode);renderFriends()};
-
-// Live-Aktualisierung, wenn Freunde etwas ändern
-db.channel('hifz-friends')
-  .on('postgres_changes',{event:'*',schema:'public',table:'hifz_items'},()=>{if(!$('#friendsPanel').hidden){clearTimeout(frTimer);frTimer=setTimeout(loadFriends,300)}})
-  .on('postgres_changes',{event:'*',schema:'public',table:'overview_marks'},()=>{if(!$('#friendsPanel').hidden){clearTimeout(frTimer);frTimer=setTimeout(loadFriends,300)}})
-  .subscribe();
+// Live-Aktualisierung für Community
+db.channel('hifz-community').on('postgres_changes',{event:'*',schema:'public',table:'hifz_items'},()=>{if(!$('#friendsPanel').hidden)loadFriends()}).on('postgres_changes',{event:'*',schema:'public',table:'overview_marks'},()=>{if(!$('#friendsPanel').hidden)loadFriends()}).on('postgres_changes',{event:'*',schema:'public',table:'memorization_logs'},()=>{if(!$('#friendsPanel').hidden)loadFriends()}).on('postgres_changes',{event:'*',schema:'public',table:'surah_comments'},()=>{if(!$('#friendsPanel').hidden)loadFriends()}).subscribe();
 
 // ===== Seitenzahl pro Eintrag + Kalender-Badges =====
 
@@ -914,6 +842,24 @@ async function finishReorder(e){
 }
 $('#cards').addEventListener('pointerup',finishReorder);
 $('#cards').addEventListener('pointercancel',e=>{clearTimeout(reorderTimer);if(reorderId!==null){reorderId=null;reorderPointer=null;renderPlan()}});
+
+
+/* ===== Neu auswendig, Kommentare und Benachrichtigungen ===== */
+function renderNewMemorization(){if(!$('#newPanel'))return;$('#goalUnit').value=dailyGoal.unit||'verses';$('#goalAmount').value=dailyGoal.amount||5;$('#goalSummary').textContent=(dailyGoal.amount||5)+' '+(dailyGoal.unit==='pages'?'Seiten':'Verse')+' pro Tag';const today=TODAY(),sum=memorizationLogs.reduce((a,x)=>({verses:a.verses+x.ayah_to-x.ayah_from+1,pages:a.pages+Number(x.pages||0)}),{verses:0,pages:0}),todayRows=memorizationLogs.filter(x=>x.learned_on===today),todayV=todayRows.reduce((n,x)=>n+x.ayah_to-x.ayah_from+1,0),todayP=todayRows.reduce((n,x)=>n+Number(x.pages||0),0);$('#newStats').innerHTML=[['Heute',dailyGoal.unit==='pages'?nf(todayP,1)+' S.':todayV+' Verse'],['Insgesamt',sum.verses+' Verse'],['Seiten',nf(sum.pages,1)],['Lerntage',new Set(memorizationLogs.map(x=>x.learned_on)).size]].map(([a,b])=>'<div class="new-stat"><b>'+b+'</b><span>'+a+'</span></div>').join('');const days=Array.from({length:30},(_,i)=>{const d=new Date();d.setDate(d.getDate()-(29-i));const k=toISO(d),r=memorizationLogs.filter(x=>x.learned_on===k);return{k,v:r.reduce((n,x)=>n+x.ayah_to-x.ayah_from+1,0),p:r.reduce((n,x)=>n+Number(x.pages||0),0)}}),max=Math.max(1,...days.map(x=>dailyGoal.unit==='pages'?x.p:x.v));$('#newChart').innerHTML=days.map(x=>{const val=dailyGoal.unit==='pages'?x.p:x.v;return '<div class="chart-day" title="'+x.k+': '+val+'"><b>'+val+'</b><i class="chart-bar" style="height:'+Math.max(2,val/max*95)+'px"></i><small>'+fromISO(x.k).toLocaleDateString('de-DE',{day:'2-digit'})+'</small></div>'}).join('');$('#newHistory').innerHTML=memorizationLogs.length?memorizationLogs.slice(0,20).map(x=>'<div class="new-history-row"><div class="c-main"><b>'+esc(SURAHS[x.surah_num-1]?.name||'Sure')+'</b><div class="sub">Verse '+x.ayah_from+'–'+x.ayah_to+' · '+fmt(x.learned_on)+'</div></div><b>'+nf(x.pages,1)+' S.</b></div>').join(''):'<div class="empty">Noch keine neuen Lernabschnitte eingetragen.</div>';loadNewFriends()}
+async function loadNewFriends(){const box=$('#newFriends');if(!box)return;const {data,error}=await db.from('memorization_logs').select('profile_id,ayah_from,ayah_to,pages,learned_on');if(error){box.textContent='Freundesvergleich konnte nicht geladen werden.';return}const rows=profiles.map(p=>{const a=(data||[]).filter(x=>x.profile_id===p.id);return{p,v:a.reduce((n,x)=>n+x.ayah_to-x.ayah_from+1,0),pg:a.reduce((n,x)=>n+Number(x.pages||0),0)}}).sort((a,b)=>dailyGoal.unit==='pages'?b.pg-a.pg:b.v-a.v);box.innerHTML=rows.length?rows.map(x=>'<div class="new-friend-row"><div><b>'+esc(x.p.name)+(x.p.id===activeProfile?' · Du':'')+'</b><small>'+x.v+' Verse insgesamt</small></div><strong>'+nf(x.pg,1)+' Seiten</strong></div>').join(''):'<div class="empty">Noch keine Lernpartner vorhanden.</div>'}
+async function loadCommunityActivity(){const [c,l]=await Promise.all([db.from('surah_comments').select('*,profiles(name,avatar)').order('created_at',{ascending:false}).limit(30),db.from('memorization_logs').select('*,profiles(name,avatar)').order('created_at',{ascending:false}).limit(30)]);if(c.error||l.error)return;const feed=[...(c.data||[]).map(x=>({...x,kind:'comment'})),...(l.data||[]).map(x=>({...x,kind:'memorized'}))].sort((a,b)=>b.created_at.localeCompare(a.created_at)).slice(0,30),f=$('#communityFeed'),cm=$('#communityComments');if(!f||!cm)return;f.innerHTML=feed.length?feed.map(x=>'<div class="feed-row"><div class="f-av" style="width:38px;height:38px">'+avatarMarkup(x.profiles?.avatar||'cat')+'</div><div><b>'+esc(x.profiles?.name||'Lernpartner')+'</b><p>'+(x.kind==='comment'?'hat kommentiert: „'+esc(x.comment)+'“':'hat '+(x.ayah_to-x.ayah_from+1)+' Verse aus '+esc(SURAHS[x.surah_num-1]?.name||'einer Sure')+' gelernt.')+'</p><small>'+fmt(x.learned_on||x.created_at.slice(0,10))+'</small></div></div>').join(''):'<div class="empty">Noch keine Aktivitäten.</div>';cm.innerHTML=(c.data||[]).length?c.data.map(x=>'<div class="feed-row"><div><b>'+esc(x.profiles?.name||'Lernpartner')+' · '+esc(SURAHS[x.surah_num-1]?.name||'Sure')+'</b><p>'+esc(x.comment)+'</p><small>'+fmt(x.created_at.slice(0,10))+'</small></div></div>').join(''):'<div class="empty">Noch keine Kommentare.</div>'}
+$('#newAddBtn').onclick=()=>{$('#memorizeSurah').innerHTML=SURAHS.map(x=>'<option value="'+x.num+'">'+x.num+'. '+esc(x.name)+'</option>').join('');$('#memorizeDate').value=TODAY();$('#memorizeFrom').value=1;$('#memorizeTo').value=5;$('#memorizePages').value='';$('#memorizeDialog').showModal()};
+$('#memorizeSurah').onchange=()=>{$('#memorizeTo').max=SURAHS[Number($('#memorizeSurah').value)-1].ay};
+$('#saveMemorize').onclick=async()=>{const n=Number($('#memorizeSurah').value),from=Number($('#memorizeFrom').value),to=Number($('#memorizeTo').value),su=SURAHS[n-1],raw=Number($('#memorizePages').value),pages=raw>0?raw:PAGES[n-1]*(to-from+1)/su.ay;if(!su||from<1||to<from||to>su.ay)return toast('Bitte einen gültigen Versbereich eingeben.');const {error}=await db.from('memorization_logs').insert({profile_id:activeProfile,surah_num:n,ayah_from:from,ayah_to:to,pages,learned_on:$('#memorizeDate').value||TODAY()});if(error)return toast(error.message);$('#memorizeDialog').close();await reloadAll();toast('Lernabschnitt gespeichert.')};
+$('#saveGoal').onclick=async()=>{const amount=Number($('#goalAmount').value),unit=$('#goalUnit').value;if(!(amount>0))return toast('Bitte ein Ziel größer als 0 eingeben.');const {error}=await db.from('memorization_goals').upsert({profile_id:activeProfile,unit,amount,updated_at:new Date().toISOString()});if(error)return toast(error.message);dailyGoal={unit,amount};renderNewMemorization();toast('Tagesziel gespeichert.')};
+let pendingCommentSurah=null;function openSurahComment(n){pendingCommentSurah=n;$('#commentSurahTitle').textContent=SURAHS[n-1].name+' ist als auswendig markiert.';$('#surahCommentInput').value='';$('#commentDialog').showModal()}
+$('#saveSurahComment').onclick=async()=>{const comment=$('#surahCommentInput').value.trim();if(!pendingCommentSurah||!comment){$('#commentDialog').close();return}const {error}=await db.from('surah_comments').insert({profile_id:activeProfile,surah_num:pendingCommentSurah,comment});if(error)return toast(error.message);$('#commentDialog').close();pendingCommentSurah=null;toast('Kommentar geteilt.');if(!$('#friendsPanel').hidden)loadFriends()};
+$('#juzGrid').onclick=async e=>{const b=e.target.closest('[data-mark]');if(!b)return;const n=+b.dataset.mark;if(marks.has(n)){const {error}=await db.from('overview_marks').delete().eq('profile_id',activeProfile).eq('surah_num',n);if(error)return toast(error.message)}else{const {error}=await db.from('overview_marks').insert({profile_id:activeProfile,surah_num:n});if(error)return toast(error.message);openSurahComment(n)}await reloadAll()};
+function renderNotifications(){if(!$('#notificationCount'))return;const unread=notificationRows.filter(x=>!x.read_at).length;$('#notificationCount').hidden=!unread;$('#notificationCount').textContent=unread>9?'9+':unread;$('#notificationList').innerHTML=notificationRows.length?notificationRows.map(x=>'<div class="feed-row"><div><b>'+esc(x.title)+'</b><p>'+esc(x.body)+'</p><small>'+fmt(x.created_at.slice(0,10))+'</small></div></div>').join(''):'<div class="empty">Keine neuen Benachrichtigungen.</div>'}
+$('#notificationsBtn').onclick=async()=>{$('#notificationsDialog').showModal();if(notificationRows.some(x=>!x.read_at)){await db.from('hifz_notifications').update({read_at:new Date().toISOString()}).eq('profile_id',activeProfile).is('read_at',null);notificationRows=notificationRows.map(x=>({...x,read_at:x.read_at||new Date().toISOString()}));renderNotifications()}};
+$('#enableNotifications').onclick=async()=>{if(!('Notification'in window))return toast('Browser-Benachrichtigungen werden hier nicht unterstützt.');const p=await Notification.requestPermission();toast(p==='granted'?'Benachrichtigungen aktiviert.':'Benachrichtigungen nicht freigegeben.')};
+function pushReminder(title,body){if('Notification'in window&&Notification.permission==='granted')new Notification(title,{body})}
+function checkDailyReminder(){if(!activeProfile)return;const now=new Date(),day=TODAY(),due=items.filter(x=>x.next&&x.next<=day);if(due.length&&localStorage.getItem('hifz-morning-'+activeProfile)!==day){localStorage.setItem('hifz-morning-'+activeProfile,day);pushReminder('Sabahul kheir! Vergiss den Qurʾān nicht',due.length+' Wiederholungen warten heute auf dich.')}if(now.getHours()>=20&&due.length&&localStorage.getItem('hifz-evening-'+activeProfile)!==day){localStorage.setItem('hifz-evening-'+activeProfile,day);pushReminder('Noch etwas offen',due.length+' Wiederholungen sind heute noch nicht erledigt.')}}
 
 loadProfiles();
 </script></body></html>
