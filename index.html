@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20261231-12';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20261231-13';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -156,7 +156,7 @@ main,.panel{max-width:1180px;padding:22px clamp(14px,3vw,36px) 100px}
 .cards .card.drop-target{outline:2px solid var(--green);outline-offset:2px}
 .drag-grip{border:0;background:#ffffff30;color:inherit;border-radius:7px;width:25px;height:28px;font-size:15px;cursor:grab;touch-action:none}
 .cards .card .drag-grip{flex:0 0 25px}
-.today-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}.streak-top{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:13px;color:var(--muted)}.streak-top b{color:var(--text);font-size:15px}
+.today-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px}.streak-top{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:13px;color:var(--muted)}.streak-top b{color:var(--text);font-size:15px}.streak-top .streak-record{font-size:11px;color:var(--muted);margin-left:5px}.streak-top .streak-record b{font-size:12px;color:var(--text)}
 .today-head h1{font-size:clamp(34px,6vw,48px);letter-spacing:-.06em;margin:2px 0}
 .today-head p{margin:0;color:var(--muted);font-size:14px}
 .eyebrow{font-size:10px;font-weight:850;letter-spacing:.13em;color:var(--muted)}
@@ -195,7 +195,7 @@ main,.panel{max-width:1180px;padding:22px clamp(14px,3vw,36px) 100px}
 <header class="top"><div class="logo">۞</div><nav class="nav"><button class="active" data-view="today">Heute</button><button data-view="plan">Wiederholung</button><button data-view="new">Neu auswendig</button><button data-view="calendar">Kalender</button><button data-view="overview">Fortschritt</button><button data-view="friends">Community</button></nav><div class="actions"><button id="notificationsBtn" class="btn round" title="Benachrichtigungen">♧<span id="notificationCount" class="notification-count" hidden></span></button><button id="themeBtn" class="btn round">◐</button><button id="profileBtn" class="round profileBtn">?</button></div></header>
 
 <section id="todayPanel" class="panel">
-  <div class="streak-top"><span aria-hidden="true">⚡</span><strong>Streak</strong><b id="todayStreakMini">0</b></div>
+  <div class="streak-top"><span aria-hidden="true">⚡</span><strong>Streak</strong><b id="todayStreakMini">0</b><span class="streak-record">Längste: <b id="todayLongestStreak">0</b> Tage</span></div>
   <div class="today-grid">
     <article class="today-card today-review"><div class="today-card-top"><span class="today-icon">↻</span><span class="today-kicker">WIEDERHOLT</span></div><strong id="todayDueCount">0</strong><h2>Einträge fällig</h2><p id="todayDueMeta">Dein Wiederholungsplan ist aktuell.</p><button class="today-link" data-go="plan">Zum Wiederholungsplan <span>→</span></button></article>
     <article class="today-card today-new"><div class="today-card-top"><span class="today-icon">✦</span><span class="today-kicker">NEU AUSWENDIG</span></div><strong id="todayMemGoal">5</strong><h2 id="todayMemGoalLabel">Verse als Tagesziel</h2><p id="todayMemMeta">0 / 5 Verse gelernt</p><div class="today-progress-line"><i id="todayMemProgress" style="width:0%"></i></div><button class="today-link" data-go="new">Lernfortschritt eintragen <span>→</span></button></article>
@@ -819,7 +819,7 @@ function renderToday(){
   $('#todayDueMeta').textContent=due.length?due.filter(i=>i.next<today).length+' überfällig · '+due.filter(i=>i.next===today).length+' heute fällig':'Dein Wiederholungsplan ist aktuell.';
   const todayRows=verseProgress.filter(x=>x.completed_on===today),todayVerses=todayRows.length,todayPages=Number(dailyPageProgress?.pages||0),unit=dailyGoal.unit==='pages'?'pages':'verses',done=unit==='pages'?todayPages:todayVerses,target=Math.max(0.01,Number(dailyGoal.amount)||5),unitLabel=unit==='pages'?'Seiten':'Verse';
   $('#todayMemGoal').textContent=target.toLocaleString('de-DE');$('#todayMemGoalLabel').textContent=unitLabel+' als Tagesziel';$('#todayMemMeta').textContent=nf(done,1)+' / '+nf(target,1)+' '+unitLabel+' gelernt';$('#todayMemProgress').style.width=Math.min(100,done/target*100)+'%';const reviewPlanComplete=items.length>0&&items.every(i=>status(i)==='ok'),memorizedGoalReached=done>=target;$('.today-review').classList.toggle('is-done',reviewPlanComplete);$('.today-new').classList.toggle('is-done',memorizedGoalReached);
-  const reviewed=new Set(dailyActivity.filter(x=>x.activity_type==='review').map(x=>x.activity_date)),memorized=new Set(dailyActivity.filter(x=>x.activity_type==='memorized').map(x=>x.activity_date)),valid=new Set([...reviewed].filter(day=>memorized.has(day)));let cursor=valid.has(today)?today:addDays(today,-1),streak=0;while(valid.has(cursor)){streak++;cursor=addDays(cursor,-1)}$('#todayStreakMini').textContent=streak;
+  const reviewed=new Set(dailyActivity.filter(x=>x.activity_type==='review').map(x=>x.activity_date)),memorized=new Set(dailyActivity.filter(x=>x.activity_type==='memorized').map(x=>x.activity_date)),valid=new Set([...reviewed].filter(day=>memorized.has(day)));let cursor=valid.has(today)?today:addDays(today,-1),streak=0;while(valid.has(cursor)){streak++;cursor=addDays(cursor,-1)}$('#todayStreakMini').textContent=streak;const sortedValid=[...valid].sort();let run=0,longest=0,previous=null;sortedValid.forEach(day=>{run=previous&&diffDays(day,previous)===1?run+1:1;longest=Math.max(longest,run);previous=day});$('#todayLongestStreak').textContent=longest;
   const pos=currentSurahNum?nextVerse(currentSurahNum):null;$('#todayCurrentPosition').textContent=currentSurahNum?(pos?SURAHS[currentSurahNum-1].name+' · Vers '+pos:'Sure '+SURAHS[currentSurahNum-1].name+' vollständig gelernt'):'Keine aktuelle Sure eingestellt';$('#todayDueList').innerHTML=due.length?due.slice(0,6).map(i=>'<div class="today-due-item '+(i.next<today?'over':'')+'"><span class="today-due-dot"></span><span class="today-due-name">'+esc(i.name)+'</span><span class="today-due-date">'+(i.next<today?dueText(i):'Heute fällig')+'</span></div>').join(''):'<div class="today-empty">Keine Wiederholungen fällig.</div>';
 }
 // Lernabschnitte werden im Bereich „Neu auswendig“ eingetragen.
