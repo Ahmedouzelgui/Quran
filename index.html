@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20261231-9';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20261231-10';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -662,8 +662,8 @@ async function loadCommunityActivity(){
   const from=Number(x.ayah_from)||1,to=Number(x.ayah_to)||from;
   for(let a=from;a<=to;a++)addCoverage(x.profile_id,x.surah_num,a,day,profile);
   const key='learn_'+x.profile_id+'_'+x.surah_num+'_'+day;
-  if(!learning.has(key))learning.set(key,{kind:'learning',activity_key:key,profile_id:x.profile_id,surah_num:Number(x.surah_num),profiles:profile,day,count:0,from,to,created_at:x.created_at||day+'T12:00:00.000Z',legacyKeys:[]});
-  const g=learning.get(key);g.count+=Math.max(1,to-from+1);g.from=Math.min(g.from,from);g.to=Math.max(g.to,to);if(String(x.created_at)>String(g.created_at))g.created_at=x.created_at;g.legacyKeys.push('log_'+x.id);
+  if(!learning.has(key))learning.set(key,{kind:'learning',activity_key:key,profile_id:x.profile_id,surah_num:Number(x.surah_num),profiles:profile,day,count:0,from,to,verses:new Set(),created_at:day+'T12:00:00.000Z',legacyKeys:[]});
+  const g=learning.get(key);for(let a=from;a<=to;a++)g.verses.add(a);g.count=g.verses.size;g.from=Math.min(g.from,from);g.to=Math.max(g.to,to);g.legacyKeys.push('log_'+x.id);
  });
  progress.forEach(x=>{addCoverage(x.profile_id,x.surah_num,x.ayah_num,String(x.completed_on||'').slice(0,10),x.profiles||{});if(x.profiles)profileInfo.set(x.profile_id,x.profiles)});
  // Bereits als vollständig markierte Suren zählen ebenfalls in Gesamtfortschritt und Ǧuzʾ-Erkennung.
