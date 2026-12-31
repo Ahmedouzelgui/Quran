@@ -627,7 +627,7 @@ $('#profileBtn').onclick=()=>{$('#profileScreen').hidden=false;renderProfiles()}
 $$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
 
 // ===== Navigation =====
-$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['today','plan','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends()});
+$$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['today','plan','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends()});
 
 // ===== Einträge =====
 $('#sortBtn').onclick=()=>{sortDue=!sortDue;renderPlan()};
@@ -886,7 +886,7 @@ function renderToday(){
 }
 $('#todayAdd').onclick=()=>$('#addBtn').click();
 $('#todayNewAction').onclick=()=>$('#addBtn').click();
-$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.nav [data-view="'+b.dataset.go+'"]')?.click()));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.nav [data-view="'+b.dataset.go+'"]')?.click()));
 let reorderId=null,reorderTimer=null,reorderPointer=null;
 $('#cards').addEventListener('pointerdown',e=>{
   const grip=e.target.closest('[data-drag-grip]');if(!grip||sortDue)return;
@@ -899,15 +899,15 @@ $('#cards').addEventListener('pointermove',e=>{
   const card=$('#cards [data-sort-id="'+reorderId+'"]');if(!card||!card.classList.contains('dragging-card'))return;
   e.preventDefault();
   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#cards [data-sort-id]');
-  $('#cards .drop-target').forEach(x=>x.classList.remove('drop-target'));
+  $$('#cards .drop-target').forEach(x=>x.classList.remove('drop-target'));
   if(target&&target!==card){target.classList.add('drop-target');const r=target.getBoundingClientRect();if(e.clientY>r.top+r.height/2)target.after(card);else target.before(card)}
 },{passive:false});
 async function finishReorder(e){
   clearTimeout(reorderTimer);if(reorderId===null||e.pointerId!==reorderPointer)return;
   const id=reorderId;reorderId=null;reorderPointer=null;
   const card=$('#cards [data-sort-id="'+id+'"]');if(!card||!card.classList.contains('dragging-card'))return;
-  card.classList.remove('dragging-card');$('#cards .drop-target').forEach(x=>x.classList.remove('drop-target'));
-  const ids=$('#cards [data-sort-id]').map(x=>x.dataset.sortId);
+  card.classList.remove('dragging-card');$$('#cards .drop-target').forEach(x=>x.classList.remove('drop-target'));
+  const ids=$$('#cards [data-sort-id]').map(x=>x.dataset.sortId);
   setSync('Reihenfolge wird gespeichert …');
   for(let n=0;n<ids.length;n++){const item=items.find(x=>x.id===ids[n]);if(item&&item.sort_num!==n){const {error}=await db.from('hifz_items').update({sort_num:n}).eq('id',item.id);if(error){toast('Reihenfolge konnte nicht gespeichert werden: '+error.message);setSync('Fehler','err');await reloadAll();return}item.sort_num=n}}
   items.sort((a,b)=>(a.sort_num??1e9)-(b.sort_num??1e9));setSync('Reihenfolge gespeichert','ok');
