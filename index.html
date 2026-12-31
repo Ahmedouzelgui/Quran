@@ -568,7 +568,7 @@ $('#profileBtn').onclick=()=>{$('#profileScreen').hidden=false;renderProfiles()}
 $$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
 
 // ===== Navigation =====
-$$$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$$$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['today','plan','new','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends();if(v==='new')renderNewMemorization()});
+$('.nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.view;$('.nav button').forEach(x=>x.classList.toggle('active',x===b));['today','plan','new','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')loadFriends();if(v==='new')renderNewMemorization()});
 
 // ===== Einträge =====
 $('#sortBtn').onclick=()=>{sortDue=!sortDue;renderPlan()};
