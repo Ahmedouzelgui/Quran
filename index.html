@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20261231-7';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20261231-8';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -187,7 +187,7 @@ main,.panel{max-width:1180px;padding:22px clamp(14px,3vw,36px) 100px}
 .today-note b{font-size:13px}.today-note p{font-size:12px;color:var(--muted);margin:2px 0 0}
 @media(max-width:700px){.top{gap:8px}.nav{overflow-x:auto;scrollbar-width:none}.nav button{white-space:nowrap;flex:0 0 auto;padding:9px 11px}.today-grid{grid-template-columns:1fr}.today-card{min-height:210px;padding:18px}.today-head{align-items:center}.today-due-date{display:none}.today-note{align-items:flex-start}main,.panel{padding-top:22px}}
 #notificationsBtn{position:relative}.notification-count{position:absolute;top:-3px;right:-3px;background:#c9362d;color:white;border-radius:20px;min-width:16px;height:16px;font-size:10px;display:grid;place-items:center}.card-surface{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;color:var(--text)}.new-goal{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.new-goal h2{margin:4px 0;font-size:22px}.new-goal p{margin:0;color:var(--muted);font-size:13px}.goal-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.goal-controls input,.goal-controls select{max-width:110px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}.new-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.new-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.new-stat b{display:block;font-size:25px}.new-stat span{font-size:12px;color:var(--muted);font-weight:700}.new-chart{display:grid;grid-template-columns:repeat(15,minmax(20px,1fr));gap:6px;align-items:end;min-height:145px;padding:8px 0}.chart-day{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0;height:130px}.chart-bar{width:100%;max-width:28px;min-height:2px;background:var(--green);border-radius:6px 6px 2px 2px}.chart-day small{font-size:9px;color:var(--muted)}.chart-day b{font-size:9px}.new-history-row,.feed-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.new-history-row:last-child,.feed-row:last-child{border-bottom:0}.feed-row p{margin:2px 0;font-size:13px}.feed-row small{color:var(--muted)}.new-friend-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.new-friend-row b{display:block}.new-friend-row small{color:var(--muted)}.new-friend-row strong{text-align:right}.drag-grip{touch-action:none;cursor:grab}.drag-grip:active{cursor:grabbing}@media(max-width:700px){.new-chart{grid-template-columns:repeat(10,minmax(20px,1fr))}.goal-controls{width:100%}.goal-controls select,.goal-controls input{flex:1}}
-.dashboard-progress{margin:16px 0}.dashboard-progress .section-title{align-items:center;flex-wrap:wrap}.dashboard-progress .switch button{font-size:11px;padding:6px 9px}.dash-progress-row{display:flex;align-items:end;justify-content:space-between;gap:12px}.dash-progress-row strong{font-size:34px;line-height:1}.dash-progress-row span{color:var(--muted);font-size:12px}.dash-progress-bar{height:9px;border-radius:20px;background:var(--line);overflow:hidden;margin:12px 0 5px}.dash-progress-bar i{display:block;height:100%;background:var(--green)} .activity-banner{position:fixed;top:76px;left:50%;z-index:450;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:15px;box-shadow:0 16px 45px #0003}.activity-banner[hidden]{display:none}.activity-banner>div{flex:1;min-width:0;font-size:13px;font-weight:700}.activity-banner .btn{font-size:11px;padding:8px 10px;white-space:nowrap}.banner-close{border:0;background:transparent;color:var(--muted);font-size:20px;padding:0 3px}.feed-actions{display:flex;align-items:center;gap:12px;margin-top:7px}.feed-comment-toggle{border:0;background:none;color:var(--muted);font-size:12px;font-weight:750;padding:2px 0}.feed-comment-toggle:hover{color:var(--green)}.activity-comments{margin:8px 0 4px 48px;padding:9px 11px;background:var(--bg);border-radius:12px}.activity-comment{padding:5px 0;font-size:12px}.activity-comment b{margin-right:5px}.activity-comment-form{display:flex;gap:7px;margin-top:8px}.activity-comment-form input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text)}.activity-comment-form button{border:0;border-radius:9px;background:var(--green);color:white;padding:7px 10px;font-size:11px;font-weight:800}.new-goal.goal-complete{border-color:#2c9b6b;background:color-mix(in srgb,#249b6a 14%,var(--card))}html[data-theme=dark] .new-goal.goal-complete{background:#183c2d;border-color:#32a875}.page-goal-controls{display:flex;flex:1 1 100%;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.page-goal-controls[hidden]{display:none}.page-goal-controls label,.page-goal-controls span{font-size:12px;color:var(--muted)}.page-goal-controls input{width:76px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}.page-goal-controls .btn{font-size:11px;padding:8px 10px}
+.dashboard-progress{margin:16px 0}.dashboard-progress .section-title{align-items:center;flex-wrap:wrap}.dashboard-progress .switch button{font-size:11px;padding:6px 9px}.dash-progress-row{display:flex;align-items:end;justify-content:space-between;gap:12px}.dash-progress-row strong{font-size:34px;line-height:1}.dash-progress-row span{color:var(--muted);font-size:12px}.dash-progress-bar{height:9px;border-radius:20px;background:var(--line);overflow:hidden;margin:12px 0 5px}.dash-progress-bar i{display:block;height:100%;background:var(--green)} .activity-banner{position:fixed;top:76px;left:50%;z-index:450;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:15px;box-shadow:0 16px 45px #0003}.activity-banner[hidden]{display:none}.activity-banner>div{flex:1;min-width:0;font-size:13px;font-weight:700}.activity-banner .btn{font-size:11px;padding:8px 10px;white-space:nowrap}.banner-close{border:0;background:transparent;color:var(--muted);font-size:20px;padding:0 3px}.feed-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.feed-content{flex:1;min-width:0}.feed-reactions{display:flex;gap:5px;flex-wrap:wrap}.feed-reaction{border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:99px;padding:4px 8px;font-size:10px;font-weight:750}.feed-reaction.selected{border-color:var(--green);background:color-mix(in srgb,var(--green) 15%,var(--card));color:var(--green)}.feed-row.activity-featured{border:1px solid color-mix(in srgb,var(--green) 40%,var(--line));background:linear-gradient(110deg,color-mix(in srgb,var(--green) 10%,var(--card)),var(--card) 65%);border-radius:14px;padding:12px;margin:6px 0}.feed-row.activity-featured .feed-content>p{font-weight:750}.feed-row.activity-juz,.feed-row.activity-milestone,.feed-row.activity-streak,.feed-row.activity-surah{box-shadow:inset 3px 0 var(--green)}.feed-comment-toggle{border:0;background:none;color:var(--muted);font-size:12px;font-weight:750;padding:2px 0}.feed-comment-toggle:hover{color:var(--green)}.activity-comments{margin:8px 0 4px 48px;padding:9px 11px;background:var(--bg);border-radius:12px}.activity-comment{padding:5px 0;font-size:12px}.activity-comment b{margin-right:5px}.activity-comment-form{display:flex;gap:7px;margin-top:8px}.activity-comment-form input{flex:1;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text)}.activity-comment-form button{border:0;border-radius:9px;background:var(--green);color:white;padding:7px 10px;font-size:11px;font-weight:800}.new-goal.goal-complete{border-color:#2c9b6b;background:color-mix(in srgb,#249b6a 14%,var(--card))}html[data-theme=dark] .new-goal.goal-complete{background:#183c2d;border-color:#32a875}.page-goal-controls{display:flex;flex:1 1 100%;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.page-goal-controls[hidden]{display:none}.page-goal-controls label,.page-goal-controls span{font-size:12px;color:var(--muted)}.page-goal-controls input{width:76px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}.page-goal-controls .btn{font-size:11px;padding:8px 10px}
 </style>
 </head><body>
 <div id="profileScreen" class="overlay" hidden><div class="profiles"><h1>Wer lernt gerade?</h1><div id="profileGrid" class="profile-grid"></div><button id="manageProfiles" class="manage">Profile verwalten</button></div></div>
@@ -622,6 +622,8 @@ $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='da
 // ===== Community =====
 function renderFriends(){const box=$('#friendsBox');if(!box)return;box.innerHTML='<div class="pagehead"><div><div class="eyebrow">GEMEINSAM LERNEN</div><h1>Community</h1><p>Neue Lernaktivitäten deiner Lernpartner.</p></div></div><article class="card-surface"><div class="section-title"><h2>Aktivitäten</h2></div><div id="communityFeed"></div></article>';loadCommunityActivity()}
 $('#friendsBox').onclick=async e=>{
+ const reaction=e.target.closest('[data-react]');
+ if(reaction){const key=reaction.dataset.activity,kind=reaction.dataset.react,existing=reaction.classList.contains('selected');reaction.disabled=true;let result;if(existing)result=await db.from('community_activity_reactions').delete().eq('activity_key',key).eq('profile_id',activeProfile);else result=await db.from('community_activity_reactions').upsert({activity_key:key,profile_id:activeProfile,reaction:kind},{onConflict:'activity_key,profile_id'});reaction.disabled=false;if(result.error)return toast('Reaktion konnte nicht gespeichert werden: '+result.error.message);await loadCommunityActivity();return}
  const toggle=e.target.closest('[data-comment-toggle]');
  if(toggle){const section=$('[data-comments-key="'+toggle.dataset.activity+'"]');if(section)section.hidden=!section.hidden;return}
  const send=e.target.closest('[data-comment-send]');
@@ -629,11 +631,14 @@ $('#friendsBox').onclick=async e=>{
 };
 function activityKeyForSurah(profileId,surahNum){return 'surah_'+profileId+'_'+surahNum}
 function activityTimeLabel(value){const raw=String(value||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return 'Unbekanntes Datum';const days=diffDays(raw,TODAY());if(days<=0)return 'Heute';if(days===1)return 'Gestern';if(days<7)return 'Vor '+days+' Tagen';if(days<14)return 'Letzte Woche';if(days<30)return 'Vor '+Math.floor(days/7)+' Wochen';return fmt(raw)}
+const shownLearningBanners=new Set();
 function showActivityBanner(row,kind='log'){
  if(!row||row.profile_id===activeProfile)return;
- const name=profiles.find(p=>p.id===row.profile_id)?.name||'Ein Lernpartner',surah=SURAHS[Number(row.surah_num)-1]?.name||'einer Sure';
- const key=kind==='log'?'log_'+row.id:activityKeyForSurah(row.profile_id,row.surah_num);
- $('#activityBannerText').textContent=kind==='log'?name+' hat neue Verse aus '+surah+' gelernt.':name+' hat '+surah+' abgeschlossen.';
+ const name=profiles.find(p=>p.id===row.profile_id)?.name||'Ein Lernpartner',surah=SURAHS[Number(row.surah_num)-1]?.name||'einer Sure',day=String(row.learned_on||row.created_at||TODAY()).slice(0,10);
+ const key=kind==='log'?'learn_'+row.profile_id+'_'+row.surah_num+'_'+day:activityKeyForSurah(row.profile_id,row.surah_num);
+ if(kind==='log'&&shownLearningBanners.has(key))return;
+ if(kind==='log')shownLearningBanners.add(key);
+ $('#activityBannerText').textContent=kind==='log'?name+' hat heute neue Verse aus '+surah+' auswendig gelernt.':name+' hat '+surah+' abgeschlossen.';
  $('#activityBanner').hidden=false;$('#activityBannerAction').dataset.activityKey=key;
  clearTimeout(window.activityBannerTimer);window.activityBannerTimer=setTimeout(()=>$('#activityBanner').hidden=true,9000);
 }
@@ -641,32 +646,84 @@ $('#activityBannerClose').onclick=()=>$('#activityBanner').hidden=true;
 $('#activityBannerAction').onclick=async()=>{const key=$('#activityBannerAction').dataset.activityKey;$('.nav [data-view="friends"]').click();await loadCommunityActivity();const card=$('[data-activity-card="'+key+'"]');card?.scrollIntoView({behavior:'smooth',block:'center'});const section=$('[data-comments-key="'+key+'"]');if(section)section.hidden=false;$('#activityBanner').hidden=true};
 async function loadCommunityActivity(){
  const f=$('#communityFeed');if(!f)return;
- const [l,m,v]=await Promise.all([
-  db.from('memorization_logs').select('*,profiles(name,avatar)').order('created_at',{ascending:false}).limit(30),
-  db.from('overview_marks').select('*,profiles(name,avatar)').order('created_at',{ascending:false}).limit(100),
-  db.from('memorization_verse_progress').select('profile_id,surah_num,ayah_num,completed_on,profiles(name,avatar)')
+ const [l,m,v,d]=await Promise.all([
+  db.from('memorization_logs').select('*,profiles(name,avatar)').order('created_at',{ascending:false}),
+  db.from('overview_marks').select('*,profiles(name,avatar)').order('created_at',{ascending:false}),
+  db.from('memorization_verse_progress').select('profile_id,surah_num,ayah_num,completed_on,profiles(name,avatar)'),
+  db.from('daily_hifz_activity').select('profile_id,activity_date,activity_type,profiles(name,avatar)')
  ]);
- if(l.error||m.error||v.error){f.innerHTML='<div class="empty">Aktivitäten konnten nicht geladen werden: '+esc((l.error||m.error||v.error).message)+'</div>';return}
+ if(l.error||m.error||v.error||d.error){f.innerHTML='<div class="empty">Aktivitäten konnten nicht geladen werden: '+esc((l.error||m.error||v.error||d.error).message)+'</div>';return}
+ const logs=l.data||[],progress=v.data||[],daily=d.data||[],rows=[],coverage=new Map(),learning=new Map(),profileInfo=new Map();
+ const dateOf=x=>String(x.learned_on||x.completed_on||x.created_at||'').slice(0,10);
+ const coverageFor=(profileId,surahNum)=>{const key=profileId+'_'+surahNum;if(!coverage.has(key))coverage.set(key,new Map());return coverage.get(key)};
+ const addCoverage=(profileId,surahNum,ayah,date,profile)=>{const c=coverageFor(profileId,surahNum),key=Number(ayah);if(!c.has(key)||date<c.get(key))c.set(key,date);if(profile)profileInfo.set(profileId,profile)};
+ logs.forEach(x=>{
+  const day=dateOf(x),profile=x.profiles||{};profileInfo.set(x.profile_id,profile);
+  const from=Number(x.ayah_from)||1,to=Number(x.ayah_to)||from;
+  for(let a=from;a<=to;a++)addCoverage(x.profile_id,x.surah_num,a,day,profile);
+  const key='learn_'+x.profile_id+'_'+x.surah_num+'_'+day;
+  if(!learning.has(key))learning.set(key,{kind:'learning',activity_key:key,profile_id:x.profile_id,surah_num:Number(x.surah_num),profiles:profile,day,count:0,from,to,created_at:x.created_at||day+'T12:00:00.000Z',legacyKeys:[]});
+  const g=learning.get(key);g.count+=Math.max(1,to-from+1);g.from=Math.min(g.from,from);g.to=Math.max(g.to,to);if(String(x.created_at)>String(g.created_at))g.created_at=x.created_at;g.legacyKeys.push('log_'+x.id);
+ });
+ progress.forEach(x=>{addCoverage(x.profile_id,x.surah_num,x.ayah_num,String(x.completed_on||'').slice(0,10),x.profiles||{});if(x.profiles)profileInfo.set(x.profile_id,x.profiles)});
+ rows.push(...learning.values());
  const surahEvents=new Map();
- (m.data||[]).forEach(x=>surahEvents.set(activityKeyForSurah(x.profile_id,x.surah_num),{...x,kind:'surah',activity_key:activityKeyForSurah(x.profile_id,x.surah_num)}));
- const groups=new Map();
- (v.data||[]).forEach(x=>{const key=activityKeyForSurah(x.profile_id,x.surah_num);if(!groups.has(key))groups.set(key,{...x,kind:'surah',activity_key:key,verses:new Set(),latest:x.completed_on});const g=groups.get(key);g.verses.add(Number(x.ayah_num));if(x.completed_on>g.latest)g.latest=x.completed_on});
- groups.forEach((g,key)=>{const total=SURAHS[Number(g.surah_num)-1]?.ay||0;if(total&&g.verses.size>=total){const existing=surahEvents.get(key);if(!existing||g.latest>String(existing.created_at||'').slice(0,10))surahEvents.set(key,{...g,created_at:g.latest+'T12:00:00.000Z'})}});
- const rows=[...(l.data||[]).map(x=>({...x,kind:'log',activity_key:'log_'+x.id})),...surahEvents.values()].sort((a,b)=>String(b.created_at||b.latest).localeCompare(String(a.created_at||a.latest))).slice(0,40);
- const keys=rows.map(x=>x.activity_key);let comments=[];
- if(keys.length){const q=await db.from('community_comments').select('*,profiles(name,avatar)').in('activity_key',keys).order('created_at',{ascending:true});if(q.error){f.innerHTML='<div class="empty">Kommentare konnten nicht geladen werden: '+esc(q.error.message)+'</div>';return}comments=q.data||[]}
+ (m.data||[]).forEach(x=>{const key=activityKeyForSurah(x.profile_id,x.surah_num);surahEvents.set(key,{kind:'surah',activity_key:key,profile_id:x.profile_id,surah_num:Number(x.surah_num),profiles:x.profiles||profileInfo.get(x.profile_id)||{},created_at:x.created_at})});
+ coverage.forEach((verses,key)=>{const [profileId,surahRaw]=key.split('_'),surahNum=Number(surahRaw),total=SURAHS[surahNum-1]?.ay||0;if(total&&verses.size>=total){const latest=[...verses.values()].sort().at(-1)||TODAY(),eventKey=activityKeyForSurah(profileId,surahNum),old=surahEvents.get(eventKey);if(!old||latest>String(old.created_at||'').slice(0,10))surahEvents.set(eventKey,{kind:'surah',activity_key:eventKey,profile_id:profileId,surah_num:surahNum,profiles:profileInfo.get(profileId)||{},created_at:latest+'T12:00:00.000Z'})}});
+ rows.push(...surahEvents.values());
+ // Vollständige Ǧuzʾe werden anhand der tatsächlich erfassten Verse erkannt.
+ const profileIds=new Set([...coverage.keys()].map(k=>k.split('_')[0]));
+ profileIds.forEach(profileId=>SEGMENTS.forEach((segments,index)=>{
+  let latest='',complete=true;
+  for(const seg of segments){const verses=coverage.get(profileId+'_'+seg.num);if(!verses){complete=false;break}for(let a=seg.from;a<=seg.to;a++){const date=verses.get(a);if(!date){complete=false;break}if(date>latest)latest=date}if(!complete)break}
+  if(complete){const key='juz_'+profileId+'_'+(index+1);rows.push({kind:'juz',activity_key:key,profile_id:profileId,profiles:profileInfo.get(profileId)||{},juz:index+1,created_at:latest+'T12:00:00.000Z'})}
+ }));
+ // Persönliche Vers-Meilensteine: jeder volle Hunderter, basierend auf eindeutigen Versen.
+ profileIds.forEach(profileId=>{
+  const verseDates=[];coverage.forEach((verses,key)=>{if(key.startsWith(profileId+'_'))verses.forEach((date,ayah)=>verseDates.push({date,key:key+'_'+ayah}))});
+  verseDates.sort((a,b)=>a.date.localeCompare(b.date));const seen=new Set();let count=0,next=100;
+  verseDates.forEach(x=>{if(seen.has(x.key))return;seen.add(x.key);count++;if(count===next){rows.push({kind:'milestone',milestone:'verses',count,activity_key:'milestone_verses_'+profileId+'_'+count,profile_id:profileId,profiles:profileInfo.get(profileId)||{},created_at:x.date+'T12:00:00.000Z'});next+=100}});
+ });
+ // Lernserien werden aus Lerntagen (neues Lernen oder Wiederholung) ermittelt.
+ const streakDates=new Map();daily.forEach(x=>{const day=String(x.activity_date||'').slice(0,10);if(!day)return;if(!streakDates.has(x.profile_id))streakDates.set(x.profile_id,new Set());streakDates.get(x.profile_id).add(day);if(x.profiles)profileInfo.set(x.profile_id,x.profiles)});
+ streakDates.forEach((dates,profileId)=>{const sorted=[...dates].sort();let run=0,previous=null;sorted.forEach(day=>{run=previous&&diffDays(day,previous)===1?run+1:1;previous=day;if([7,14,30,60,100].includes(run))rows.push({kind:'streak',count:run,activity_key:'streak_'+profileId+'_'+day+'_'+run,profile_id:profileId,profiles:profileInfo.get(profileId)||{},created_at:day+'T12:00:00.000Z'})})});
+ rows.sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));const visible=rows.slice(0,60);
+ const commentKeys=[...new Set(visible.flatMap(x=>[x.activity_key,...(x.legacyKeys||[])]))];let comments=[],reactions=[];
+ if(commentKeys.length){
+  const [cq,rq]=await Promise.all([
+   db.from('community_comments').select('*,profiles(name,avatar)').in('activity_key',commentKeys).order('created_at',{ascending:true}),
+   db.from('community_activity_reactions').select('activity_key,profile_id,reaction').in('activity_key',visible.map(x=>x.activity_key))
+  ]);
+  if(cq.error||rq.error){f.innerHTML='<div class="empty">Aktivitäten konnten nicht vollständig geladen werden: '+esc((cq.error||rq.error).message)+'</div>';return}
+  comments=cq.data||[];reactions=rq.data||[];
+ }
  const buckets=[{key:'today',title:'Heute',items:[]},{key:'week',title:'Letzte 7 Tage',items:[]},{key:'older',title:'Vor längerer Zeit',items:[]}];
- rows.forEach(x=>{const day=String(x.created_at||x.latest||'').slice(0,10),age=diffDays(day,TODAY());const bucket=age<=0?buckets[0]:age<=7?buckets[1]:buckets[2];bucket.items.push(x)});
+ visible.forEach(x=>{const day=String(x.created_at||'').slice(0,10),age=diffDays(day,TODAY()),bucket=age<=0?buckets[0]:age<=7?buckets[1]:buckets[2];bucket.items.push(x)});
  const renderActivity=x=>{
-  const own=comments.filter(c=>c.activity_key===x.activity_key),name=esc(x.profiles?.name||'Lernpartner'),surah=esc(SURAHS[x.surah_num-1]?.name||'einer Sure'),date=activityTimeLabel(x.created_at||x.latest);
-  const desc=x.kind==='surah'?'hat '+surah+' abgeschlossen.':'hat '+(x.ayah_to-x.ayah_from+1)+' Verse aus '+surah+' neu gelernt.';
-  const detail=x.kind==='surah'?'Sure vollständig auswendig':'Verse '+x.ayah_from+'–'+x.ayah_to;
-  return '<article class="feed-row" data-activity-card="'+x.activity_key+'"><div class="f-av">'+avatarMarkup(x.profiles?.avatar||'cat')+'</div><div style="flex:1;min-width:0"><b>'+name+'</b><p>'+desc+'</p><small>'+date+' · '+detail+'</small><div class="feed-actions"><button class="feed-comment-toggle" data-comment-toggle data-activity="'+x.activity_key+'">♡ Kommentieren · '+own.length+'</button></div><div class="activity-comments" data-comments-key="'+x.activity_key+'" hidden>'+(own.length?own.map(c=>'<div class="activity-comment"><b>'+esc(c.profiles?.name||'Lernpartner')+'</b>'+esc(c.comment)+'</div>').join(''):'<div class="activity-comment" style="color:var(--muted)">Noch keine Kommentare.</div>')+'<div class="activity-comment-form"><input data-comment-input="'+x.activity_key+'" maxlength="500" placeholder="Kommentar schreiben …"><button data-comment-send="'+x.activity_key+'">Senden</button></div></div></div></article>'
+  const own=comments.filter(c=>c.activity_key===x.activity_key||(x.legacyKeys||[]).includes(c.activity_key));
+  const name=esc(x.profiles?.name||'Lernpartner'),surah=esc(SURAHS[Number(x.surah_num)-1]?.name||'einer Sure'),date=activityTimeLabel(x.created_at);
+  let desc='',detail='',featured=x.kind!=='learning';
+  if(x.kind==='learning'){desc='hat '+x.count+' neue '+(x.count===1?'Verse':'Verse')+' aus '+surah+' auswendig gelernt.';detail='Verse '+x.from+'–'+x.to+' · Tageszusammenfassung'}
+  if(x.kind==='surah'){desc='hat die Sure '+surah+' vollständig auswendig gelernt.';detail='Sure abgeschlossen'}
+  if(x.kind==='juz'){desc='hat den '+x.juz+'. Ǧuzʾ abgeschlossen.';detail='Persönlicher Meilenstein'}
+  if(x.kind==='milestone'){desc='hat '+x.count+' Verse auswendig gelernt.';detail='Meilenstein · '+x.count+' Verse insgesamt'}
+  if(x.kind==='streak'){desc='lernt seit '+x.count+' Tagen in Folge.';detail='Lernserie · '+x.count+' Tage'}
+  const myReaction=reactions.find(r=>r.activity_key===x.activity_key&&r.profile_id===activeProfile)?.reaction;
+  const reactionDefs=[['heart','♡'],['mashallah','Mashallah'],['encourage','Weiter so'],['takbir','Allahu akbar']];
+  const reactionHtml=reactionDefs.map(([kind,label])=>{const count=reactions.filter(r=>r.activity_key===x.activity_key&&r.reaction===kind).length;return '<button class="feed-reaction'+(myReaction===kind?' selected':'')+'" data-react="'+kind+'" data-activity="'+x.activity_key+'" aria-pressed="'+(myReaction===kind)+'">'+label+(count?' · '+count:'')+'</button>'}).join('');
+  return '<article class="feed-row'+(featured?' activity-featured activity-'+x.kind:'')+'" data-activity-card="'+x.activity_key+'"><div class="f-av">'+avatarMarkup(x.profiles?.avatar||'cat')+'</div><div class="feed-content"><b>'+name+'</b><p>'+desc+'</p><small>'+date+' · '+detail+'</small><div class="feed-actions"><div class="feed-reactions">'+reactionHtml+'</div><button class="feed-comment-toggle" data-comment-toggle data-activity="'+x.activity_key+'">Kommentieren · '+own.length+'</button></div><div class="activity-comments" data-comments-key="'+x.activity_key+'" hidden>'+(own.length?own.map(c=>'<div class="activity-comment"><b>'+esc(c.profiles?.name||'Lernpartner')+'</b>'+esc(c.comment)+'</div>').join(''):'<div class="activity-comment" style="color:var(--muted)">Noch keine Kommentare.</div>')+'<div class="activity-comment-form"><input data-comment-input="'+x.activity_key+'" maxlength="500" placeholder="Kommentar schreiben …"><button data-comment-send="'+x.activity_key+'">Senden</button></div></div></div></article>'
  };
- f.innerHTML=rows.length?buckets.filter(b=>b.items.length).map(b=>'<section class="community-period"><h3>'+b.title+'</h3><div class="community-period-feed">'+b.items.map(renderActivity).join('')+'</div></section>').join(''):'<div class="empty">Noch keine Aktivitäten. Wenn jemand eine Sure abschließt oder neue Verse einträgt, erscheint das hier.</div>';
+ f.innerHTML=visible.length?buckets.filter(b=>b.items.length).map(b=>'<section class="community-period"><h3>'+b.title+'</h3><div class="community-period-feed">'+b.items.map(renderActivity).join('')+'</div></section>').join(''):'<div class="empty">Noch keine Aktivitäten. Neue Lernfortschritte und erreichte Meilensteine erscheinen hier.</div>';
 }
-// Live-Aktualisierung der Community
-db.channel('hifz-community').on('postgres_changes',{event:'INSERT',schema:'public',table:'memorization_logs'},payload=>{showActivityBanner(payload.new,'log');if(!$('#friendsPanel').hidden)loadCommunityActivity()}).on('postgres_changes',{event:'INSERT',schema:'public',table:'overview_marks'},payload=>{showActivityBanner(payload.new,'surah');if(!$('#friendsPanel').hidden)loadCommunityActivity()}).on('postgres_changes',{event:'INSERT',schema:'public',table:'memorization_verse_progress'},async payload=>{const x=payload.new,su=SURAHS[Number(x.surah_num)-1];if(su&&x.profile_id!==activeProfile){const {data}=await db.from('memorization_verse_progress').select('ayah_num').eq('profile_id',x.profile_id).eq('surah_num',x.surah_num);if((data||[]).length>=su.ay)showActivityBanner(x,'surah')}if(!$('#friendsPanel').hidden)loadCommunityActivity()}).on('postgres_changes',{event:'*',schema:'public',table:'community_comments'},()=>{if(!$('#friendsPanel').hidden)loadCommunityActivity()}).subscribe();
+// Live-Aktualisierung: Lernaktivitäten werden gebündelt und Meilensteine neu berechnet.
+db.channel('hifz-community')
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'memorization_logs'},payload=>{showActivityBanner(payload.new,'log');if(!$('#friendsPanel').hidden)loadCommunityActivity()})
+ .on('postgres_changes',{event:'INSERT',schema:'public',table:'overview_marks'},payload=>{showActivityBanner(payload.new,'surah');if(!$('#friendsPanel').hidden)loadCommunityActivity()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'memorization_verse_progress'},()=>{if(!$('#friendsPanel').hidden)loadCommunityActivity()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'daily_hifz_activity'},()=>{if(!$('#friendsPanel').hidden)loadCommunityActivity()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'community_comments'},()=>{if(!$('#friendsPanel').hidden)loadCommunityActivity()})
+ .on('postgres_changes',{event:'*',schema:'public',table:'community_activity_reactions'},()=>{if(!$('#friendsPanel').hidden)loadCommunityActivity()})
+ .subscribe();
 
 // ===== Seitenzahl pro Eintrag + Kalender-Badges =====
 
