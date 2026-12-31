@@ -627,16 +627,14 @@ updateThemeButton();
 $('#themeBtn').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;localStorage.setItem('hifz-theme',t);updateThemeButton()};
 
 // ===== Community =====
-function canComment(){return true}
 function renderFriends(){const box=$('#friendsBox');if(!box)return;box.innerHTML='<div class="pagehead"><div><div class="eyebrow">GEMEINSAM LERNEN</div><h1>Community</h1><p>Neue Lernaktivitäten deiner Lernpartner.</p></div></div><article class="card-surface"><div class="section-title"><h2>Aktivitäten</h2></div><div id="communityFeed"></div></article>';loadCommunityActivity()}
 $('#friendsBox').onclick=async e=>{
- if(e.target.closest('[data-no-interactions]'))return;
  const reaction=e.target.closest('[data-react]');
  if(reaction){const key=reaction.dataset.activity,kind=reaction.dataset.react,existing=reaction.classList.contains('selected');reaction.disabled=true;let result;if(existing)result=await db.from('community_activity_reactions').delete().eq('activity_key',key).eq('profile_id',activeProfile);else result=await db.from('community_activity_reactions').upsert({activity_key:key,profile_id:activeProfile,reaction:kind},{onConflict:'activity_key,profile_id'});reaction.disabled=false;if(result.error)return toast('Reaktion konnte nicht gespeichert werden: '+result.error.message);await loadCommunityActivity();return}
  const toggle=e.target.closest('[data-comment-toggle]');
  if(toggle){const section=$('[data-comments-key="'+toggle.dataset.activity+'"]');if(section)section.hidden=!section.hidden;return}
  const send=e.target.closest('[data-comment-send]');
- if(send){if(!canComment())return toast('Dieser Account kann keine Kommentare veröffentlichen.');const key=send.dataset.commentSend,input=$('[data-comment-input="'+key+'"]'),comment=input?.value.trim();if(!comment)return;if(comment.length>500)return toast('Maximal 500 Zeichen.');send.disabled=true;const {error}=await db.from('community_comments').insert({activity_key:key,profile_id:activeProfile,comment});send.disabled=false;if(error)return toast('Kommentar konnte nicht gespeichert werden: '+error.message);await loadCommunityActivity();const section=$('[data-comments-key="'+key+'"]');if(section)section.hidden=false;toast('Kommentar veröffentlicht.')}
+ if(send){const key=send.dataset.commentSend,input=$('[data-comment-input="'+key+'"]'),comment=input?.value.trim();if(!comment)return;if(comment.length>500)return toast('Maximal 500 Zeichen.');send.disabled=true;const {error}=await db.from('community_comments').insert({activity_key:key,profile_id:activeProfile,comment});send.disabled=false;if(error)return toast('Kommentar konnte nicht gespeichert werden: '+error.message);await loadCommunityActivity();const section=$('[data-comments-key="'+key+'"]');if(section)section.hidden=false;toast('Kommentar veröffentlicht.')}
 };
 function activityKeyForSurah(profileId,surahNum){return 'surah_'+profileId+'_'+surahNum}
 function activityTimeLabel(value){const raw=String(value||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(raw))return 'Unbekanntes Datum';const days=diffDays(raw,TODAY());if(days<=0)return 'Heute';if(days===1)return 'Gestern';if(days<7)return 'Vor '+days+' Tagen';if(days<14)return 'Letzte Woche';if(days<30)return 'Vor '+Math.floor(days/7)+' Wochen';return fmt(raw)}
@@ -719,7 +717,7 @@ async function loadCommunityActivity(){
   if(x.kind==='juz'){desc='hat den '+x.juz+'. Ǧuzʾ abgeschlossen.';detail='Persönlicher Meilenstein'}
   if(x.kind==='milestone'){desc='hat '+x.count+' Verse auswendig gelernt.';detail='Meilenstein · '+x.count+' Verse insgesamt'}
   if(x.kind==='streak'){desc='lernt seit '+x.count+' Tagen in Folge.';detail='Lernserie · '+x.count+' Tage'}
-  const isChaymae=String(x.profiles?.name||'').trim().toLocaleLowerCase('de-DE')==='chaymae';
+  
   const myReaction=reactions.find(r=>r.activity_key===x.activity_key&&r.profile_id===activeProfile)?.reaction;
   const reactionDefs=[['heart','♡'],['mashallah','Mashallah'],['encourage','Weiter so'],['takbir','Allahu akbar']];
   const reactionHtml=reactionDefs.map(([kind,label])=>{const count=reactions.filter(r=>r.activity_key===x.activity_key&&r.reaction===kind).length;return '<button class="feed-reaction'+(myReaction===kind?' selected':'')+'" data-react="'+kind+'" data-activity="'+x.activity_key+'" aria-pressed="'+(myReaction===kind)+'">'+label+(count?' · '+count:'')+'</button>'}).join('');
