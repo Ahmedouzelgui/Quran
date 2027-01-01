@@ -183,6 +183,40 @@ main,.panel{max-width:1180px;padding:30px clamp(16px,4vw,48px) 120px}
 .notification-count{position:absolute;top:-3px;right:-3px;background:#c9362d;color:white;border-radius:20px;min-width:16px;height:16px;font-size:10px;display:grid;place-items:center}.card-surface{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin:12px 0;color:var(--text)}.new-goal{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.new-goal h2{margin:4px 0;font-size:22px}.page-goal-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.page-goal-controls[hidden]{display:none}.page-goal-controls label,.page-goal-controls span{font-size:12px;color:var(--muted)}.page-goal-controls input{width:76px;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}.page-goal-controls .btn{font-size:11px;padding:8px 10px}.new-goal.goal-complete{border-color:#2c9b6b;background:color-mix(in srgb,#249b6a 14%,var(--card))}.new-goal:not(.goal-complete){border-color:color-mix(in srgb,#d99b16 55%,var(--line))}html[data-theme=dark] .new-goal.goal-complete{background:#183c2d;border-color:#32a875}html[data-theme=dark] .new-goal:not(.goal-complete){background:#302817;border-color:#bd8a2c}.new-goal p{margin:0;color:var(--muted);font-size:13px}.goal-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.goal-controls input,.goal-controls select{max-width:110px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text)}.new-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}.new-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.new-stat b{display:block;font-size:25px}.new-stat span{font-size:12px;color:var(--muted);font-weight:700}.new-chart{display:grid;grid-template-columns:repeat(15,minmax(20px,1fr));gap:6px;align-items:end;min-height:145px;padding:8px 0}.chart-day{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;min-width:0;height:130px}.chart-bar{width:100%;max-width:28px;min-height:2px;background:var(--green);border-radius:6px 6px 2px 2px}.chart-day small{font-size:9px;color:var(--muted)}.chart-day b{font-size:9px}.new-history-row,.feed-row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.new-history-row:last-child,.feed-row:last-child{border-bottom:0}.feed-row p{margin:2px 0;font-size:13px}.feed-row small{color:var(--muted)}.new-friend-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.new-friend-row b{display:block}.new-friend-row small{color:var(--muted)}.new-friend-row strong{text-align:right}.drag-grip{touch-action:none;cursor:grab}.drag-grip:active{cursor:grabbing}@media(max-width:700px){.new-chart{grid-template-columns:repeat(10,minmax(20px,1fr))}.goal-controls{width:100%}.goal-controls select,.goal-controls input{flex:1}}
 .dashboard-progress{margin:16px 0}.dashboard-progress .section-title{align-items:center;flex-wrap:wrap}.dashboard-progress .switch button{font-size:11px;padding:6px 9px}.dash-progress-row{display:flex;align-items:end;justify-content:space-between;gap:12px}.dash-progress-row strong{font-size:34px;line-height:1}.dash-progress-row span{color:var(--muted);font-size:12px}.dash-progress-bar{height:9px;border-radius:20px;background:var(--line);overflow:hidden;margin:12px 0 5px}.dash-progress-bar i{display:block;height:100%;background:var(--green)}/* Kompaktere Gesamtoberfläche */
 .top{padding-top:8px;padding-bottom:8px;gap:12px}.logo{width:36px;height:36px;font-size:20px}.nav button{padding:8px 11px;font-size:12px}.actions .round{width:36px;height:36px;min-width:36px;max-width:36px;min-height:36px;max-height:36px;flex-basis:36px}main,.panel{padding-top:22px;padding-bottom:90px}.heading h2,.section-title h2{font-size:18px}.btn{padding:8px 12px;font-size:12px}.card-surface{padding:14px;border-radius:15px}.today-grid{gap:10px}.today-card{min-height:205px;padding:17px;border-radius:17px}.today-card>strong{font-size:clamp(40px,6vw,56px);margin-top:18px}.today-card h2{font-size:15px}.today-card p{font-size:12px}.today-section{margin-top:22px}.today-due-item{padding:10px 12px}.new-stats{gap:8px}.new-stat{padding:11px}.new-stat b{font-size:21px}.pagehead h1{font-size:28px}.cards .card{padding:9px 11px;min-height:56px}.cards .card h3{font-size:13px}
+
+/* ===== Kompakte Tageskacheln: offen grau, erledigt vollständig grün ===== */
+.today-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.today-card{min-height:0;padding:13px 15px;border-radius:15px;gap:0;background:#e8ebea;border:1px solid #cbd2ce;color:#26332c;box-shadow:none}
+.today-review,.today-new{background:#e8ebea;border-color:#cbd2ce;color:#26332c}
+.today-card .today-icon{width:25px;height:25px;font-size:15px;background:#d5dbd7;color:#526159}
+.today-card .today-kicker,.today-card p{color:#536159}
+.today-card>strong{font-size:clamp(29px,4vw,42px);margin-top:11px;letter-spacing:-.05em;color:#26332c}
+.today-card h2{font-size:13px;margin:3px 0}
+.today-card p{font-size:10px;line-height:1.35;margin:0 0 9px}
+.today-card .today-link{font-size:10px;color:#42564a;margin-top:8px}
+.today-card.is-done,.today-card.is-done.today-review,.today-card.is-done.today-new{background:linear-gradient(145deg,#21885c,#11613f);border-color:#0d5738;color:#fff;box-shadow:0 8px 20px -14px #075c3c}
+.today-card.is-done .today-icon{background:#ffffff24;color:#fff}
+.today-card.is-done .today-kicker,.today-card.is-done p,.today-card.is-done .today-link{color:#fff}
+.today-card.is-done>strong,.today-card.is-done h2{color:#fff}
+.today-card.is-done .today-link{font-weight:850}
+html[data-theme=dark] .today-card,html[data-theme=dark] .today-review,html[data-theme=dark] .today-new{background:#252e29;border-color:#45534b;color:#edf4ef}
+html[data-theme=dark] .today-card .today-icon{background:#36423b;color:#c5d2c9}
+html[data-theme=dark] .today-card .today-kicker,html[data-theme=dark] .today-card p{color:#c0cbc3}
+html[data-theme=dark] .today-card>strong{color:#f0f5f1}
+html[data-theme=dark] .today-card .today-link{color:#c4d2c8}
+html[data-theme=dark] .today-card.is-done,html[data-theme=dark] .today-card.is-done.today-review,html[data-theme=dark] .today-card.is-done.today-new{background:linear-gradient(145deg,#176c49,#104b34);border-color:#35ad79;color:#fff}
+html[data-theme=dark] .today-card.is-done .today-icon,html[data-theme=dark] .today-card.is-done .today-kicker,html[data-theme=dark] .today-card.is-done p,html[data-theme=dark] .today-card.is-done .today-link,html[data-theme=dark] .today-card.is-done>strong,html[data-theme=dark] .today-card.is-done h2{color:#fff}
+@media(max-width:700px){
+  .today-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .today-card{padding:10px 11px;border-radius:12px}
+  .today-card-top{gap:6px}
+  .today-icon{width:22px;height:22px}
+  .today-kicker{font-size:8px;letter-spacing:.08em}
+  .today-card>strong{font-size:clamp(27px,8vw,36px);margin-top:9px}
+  .today-card h2{font-size:11px;line-height:1.25}
+  .today-card p{font-size:9px;min-height:25px;margin:0 0 5px}
+  .today-card .today-link{font-size:9px;margin-top:5px;text-align:left}
+}
 </style>
 </head><body>
 <div id="profileScreen" class="overlay" hidden><div class="profiles"><h1>Wer lernt gerade?</h1><div id="profileGrid" class="profile-grid"></div><button id="manageProfiles" class="manage">Profile verwalten</button></div></div>
@@ -292,6 +326,56 @@ AVATARS.worm='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://w
   </g>
 </svg>`);
 LABELS.worm='Würmchen';
+
+// ===== Zehn neue, gesichtslose Tier-Avatare =====
+// Alle Figuren sind bewusst von hinten bzw. als geschlossene Silhouette gezeichnet:
+// keine Augen, Nase, Mund oder sonstige Gesichtszüge.
+function makeFacelessAvatar({base,light,accent,animal,ornament}){
+  const ears={
+    fox:'<path d="M66 91 61 39 101 68 139 39 134 91Z" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>',
+    owl:'<path d="M65 83 61 45 91 68 109 68 139 45 135 83Z" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>',
+    camel:'<path d="M61 91 Q42 60 60 43 Q78 29 94 57 Q108 29 128 43 Q149 60 137 91Z" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>',
+    penguin:'<path d="M70 84 Q51 62 67 43 Q84 24 100 48 Q116 24 133 43 Q149 62 130 84Z" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>',
+    sheep:'<path d="M62 88 Q42 76 52 58 Q56 42 73 47 Q83 26 100 43 Q117 26 127 47 Q145 42 148 60 Q158 78 137 88Z" fill="'+light+'" stroke="'+accent+'" stroke-width="4"/>',
+    deer:'<path d="M68 80 55 54 42 45 48 36 62 44 66 18 76 17 76 48 91 59 M132 80 145 54 158 45 152 36 138 44 134 18 124 17 124 48 109 59" fill="none" stroke="'+accent+'" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+    panda:'<circle cx="66" cy="58" r="20" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/><circle cx="134" cy="58" r="20" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>',
+    horse:'<path d="M69 91 Q48 66 67 38 Q81 50 89 65 L111 65 Q120 50 134 38 Q153 66 131 91Z" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>',
+    falcon:'<path d="M60 92 Q30 61 47 37 Q72 43 88 68 L112 68 Q128 43 153 37 Q170 61 140 92Z" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>',
+    hedgehog:'<path d="M57 92 43 69 57 70 49 48 71 60 70 36 89 56 100 30 111 56 130 36 129 60 151 48 143 70 157 69 143 92Z" fill="'+base+'" stroke="'+accent+'" stroke-width="4"/>'
+  };
+  const bodies={
+    fox:'<path d="M53 164 Q39 137 58 112 Q76 91 100 94 Q124 91 142 112 Q161 137 147 164 L139 194 61 194Z" fill="'+base+'"/>',
+    owl:'<path d="M50 177 Q40 133 62 104 Q80 85 100 89 Q120 85 138 104 Q160 133 150 177 L132 195 68 195Z" fill="'+base+'"/><path d="M55 126 Q30 140 42 169 L69 176 M145 126 Q170 140 158 169 L131 176" fill="'+accent+'" stroke="'+accent+'" stroke-width="4"/>',
+    camel:'<path d="M44 174 Q38 137 57 124 Q73 112 83 126 Q92 102 110 112 Q128 104 139 128 Q160 137 156 174 L143 196 57 196Z" fill="'+base+'"/>',
+    penguin:'<path d="M51 177 Q44 133 65 108 Q82 91 100 91 Q118 91 135 108 Q156 133 149 177 L132 196 68 196Z" fill="'+base+'"/><path d="M76 121 Q100 108 124 121 L134 186 66 186Z" fill="'+light+'"/>',
+    sheep:'<path d="M49 176 Q41 136 62 112 Q79 91 100 96 Q121 91 138 112 Q159 136 151 176 L134 196 66 196Z" fill="'+light+'"/>',
+    deer:'<path d="M54 177 Q42 137 63 109 Q80 91 100 94 Q120 91 137 109 Q158 137 146 177 L133 196 67 196Z" fill="'+base+'"/>',
+    panda:'<path d="M51 177 Q44 133 65 108 Q82 91 100 91 Q118 91 135 108 Q156 133 149 177 L132 196 68 196Z" fill="'+light+'"/><path d="M56 133 78 119 89 157 72 182 55 170Z M144 133 122 119 111 157 128 182 145 170Z" fill="'+base+'"/>',
+    horse:'<path d="M51 177 Q43 134 64 108 Q82 88 100 92 Q118 88 136 108 Q157 134 149 177 L132 196 68 196Z" fill="'+base+'"/>',
+    falcon:'<path d="M50 175 Q36 135 62 108 Q82 89 100 94 Q118 89 138 108 Q164 135 150 175 L132 196 68 196Z" fill="'+base+'"/><path d="M61 128 Q28 119 29 157 Q49 174 76 166 M139 128 Q172 119 171 157 Q151 174 124 166" fill="'+accent+'"/>',
+    hedgehog:'<path d="M51 177 Q43 134 64 108 Q82 88 100 92 Q118 88 136 108 Q157 134 149 177 L132 196 68 196Z" fill="'+base+'"/>'
+  };
+  const ornamentShape=ornament==='lantern'
+    ?'<path d="M153 104 V137 M145 111 H161 L158 135 H148Z M150 105 Q153 97 156 105" fill="none" stroke="'+accent+'" stroke-width="3" stroke-linecap="round"/><circle cx="153" cy="124" r="4" fill="#f6d36c"/>'
+    :ornament==='beads'
+    ?'<path d="M145 123 Q170 140 151 162 Q134 176 122 157" fill="none" stroke="'+accent+'" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/>'
+    :'<path d="M150 119 Q163 106 174 119 Q163 132 150 119Z" fill="none" stroke="'+accent+'" stroke-width="3"/><path d="M162 110 Q153 119 162 128" fill="none" stroke="'+accent+'" stroke-width="2"/>';
+  return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="'+light+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient></defs><rect x="5" y="5" width="190" height="210" rx="35" fill="url(#bg)"/><circle cx="100" cy="107" r="82" fill="#fff" opacity=".10"/><path d="M151 49 Q161 35 176 42 Q161 45 160 60 Q155 55 151 49Z" fill="#f7d36b"/><ellipse cx="100" cy="201" rx="63" ry="7" fill="#10251d" opacity=".18"/>'+bodies[animal]+ears[animal]+'<path d="M70 149 Q100 162 130 149 L139 195 61 195Z" fill="'+accent+'" opacity=".28"/><path d="M79 160 Q100 170 121 160 M82 173 Q100 182 118 173" fill="none" stroke="'+light+'" stroke-width="3" opacity=".8"/><path d="M72 86 Q100 66 128 86 L124 104 Q100 114 76 104Z" fill="'+accent+'" stroke="'+light+'" stroke-width="3"/><path d="M75 91 Q100 101 125 91" fill="none" stroke="'+light+'" stroke-width="3"/><path d="M88 79 Q100 69 112 79" fill="none" stroke="'+light+'" stroke-width="2"/><path d="M100 78 V101" stroke="'+light+'" stroke-width="2" opacity=".75"/>'+ornamentShape+'<path d="M100 184 l4 8 -4 8 -4 -8Z" fill="'+light+'" opacity=".85"/></svg>');
+}
+const NEW_AVATAR_DESIGNS={
+  fox_sami:{name:'Fuchs Sami',base:'#b65d36',light:'#f6c18d',accent:'#244f45',animal:'fox',ornament:'beads'},
+  owl_idris:{name:'Eule Idris',base:'#76533f',light:'#e8c99a',accent:'#2e6654',animal:'owl',ornament:'lantern'},
+  camel_yusuf:{name:'Kamel Yusuf',base:'#bd945c',light:'#f4dfb8',accent:'#28624d',animal:'camel',ornament:'crescent'},
+  penguin_amin:{name:'Pinguin Amin',base:'#344e62',light:'#e8f0ed',accent:'#278064',animal:'penguin',ornament:'beads'},
+  sheep_hamza:{name:'Schaf Hamza',base:'#a98e72',light:'#fff0d6',accent:'#39765a',animal:'sheep',ornament:'lantern'},
+  deer_zayd:{name:'Hirsch Zayd',base:'#95613e',light:'#eac99b',accent:'#245b48',animal:'deer',ornament:'crescent'},
+  panda_rayyan:{name:'Panda Rayyan',base:'#263b35',light:'#f4eee0',accent:'#3c8b68',animal:'panda',ornament:'beads'},
+  horse_musa:{name:'Pferd Musa',base:'#70452f',light:'#d7b18b',accent:'#24624b',animal:'horse',ornament:'lantern'},
+  falcon_umar:{name:'Falke Umar',base:'#8a7654',light:'#e8d9b8',accent:'#1e5c46',animal:'falcon',ornament:'crescent'},
+  hedgehog_bilal:{name:'Igel Bilal',base:'#80604b',light:'#e9cda9',accent:'#2b7051',animal:'hedgehog',ornament:'beads'}
+};
+Object.entries(NEW_AVATAR_DESIGNS).forEach(([key,design])=>{AVATARS[key]=makeFacelessAvatar(design);LABELS[key]=design.name;});
+
   
 
 const pad=n=>String(n).padStart(2,'0'),toISO=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TODAY=()=>toISO(new Date()),fromISO=s=>{const p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])},addDays=(s,n)=>{const d=fromISO(s);d.setDate(d.getDate()+Number(n));return toISO(d)},diffDays=(a,b)=>Math.round((fromISO(b)-fromISO(a))/86400000),fmt=s=>s?fromISO(s).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'–',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -709,10 +793,29 @@ function renderToday(){
   const learnedDays=[...new Set(memorizationLogs.map(x=>x.learned_on).filter(Boolean))].sort().reverse();let streak=0,check=TODAY();
   if(learnedDays.length&&diffDays(learnedDays[0],check)>0)check=addDays(check,-1);
   while(learnedDays.includes(check)){streak++;check=addDays(check,-1)}
+  const todayLogs=memorizationLogs.filter(x=>x.learned_on===today);
+  const learnedVerses=todayLogs.reduce((n,x)=>n+Math.max(0,Number(x.ayah_to)-Number(x.ayah_from)+1),0);
+  const learnedPages=todayLogs.reduce((n,x)=>n+Number(x.pages||0),0);
+  const goalAmount=Math.max(0,Number(dailyGoal?.amount)||5),pageGoal=dailyGoal?.unit==='pages';
+  const remaining=Math.max(0,goalAmount-(pageGoal?Number(dailyPageProgress?.pages??learnedPages):learnedVerses));
+  const reviewDone=due.length===0,newDone=remaining<=0;
   $('#todayStreak').textContent=streak+' Tage Streak';
   $('#todayDueCount').textContent=due.length;
-  $('#todayDueMeta').textContent=due.length?due.filter(i=>i.next<today).length+' überfällig · '+due.filter(i=>i.next===today).length+' heute fällig':'Dein Wiederholungsplan ist aktuell.';
-  $('#todayNewCount').textContent='+';
+  $('#todayDueMeta').textContent=reviewDone?'Alle Wiederholungen erledigt.':due.filter(i=>i.next<today).length+' überfällig · '+due.filter(i=>i.next===today).length+' heute fällig';
+  $('#todayNewCount').textContent=remaining.toLocaleString('de-DE',{maximumFractionDigits:1});
+  const newUnit=pageGoal?'Seiten offen':'Verse offen';
+  const newMeta=newDone?'Tagesziel erreicht.':(pageGoal?Number(dailyPageProgress?.pages??learnedPages).toLocaleString('de-DE',{maximumFractionDigits:1})+' / ':' '+learnedVerses+' / ')+goalAmount.toLocaleString('de-DE',{maximumFractionDigits:1})+(pageGoal?' Seiten':' Verse')+' gelernt';
+  const reviewCard=$('.today-review'),newCard=$('.today-new');
+  reviewCard?.classList.toggle('is-done',reviewDone);newCard?.classList.toggle('is-done',newDone);
+  reviewCard?.setAttribute('aria-label',reviewDone?'Wiederholungen erledigt':'Wiederholungen noch offen');
+  newCard?.setAttribute('aria-label',newDone?'Neues Lernziel erledigt':'Neues Lernziel noch offen');
+  const reviewTitle=$('.today-review h2'),newTitle=$('.today-new h2');
+  if(reviewTitle)reviewTitle.textContent=reviewDone?'Alles wiederholt':'Wiederholungen offen';
+  if(newTitle)newTitle.textContent=newDone?'Lernziel erreicht':newUnit;
+  const newMetaNode=$('.today-new p');if(newMetaNode)newMetaNode.textContent=newMeta;
+  const reviewLink=$('.today-review .today-link'),newLink=$('.today-new .today-link');
+  if(reviewLink)reviewLink.textContent=reviewDone?'Erledigt ✓':'Zum Wiederholungsplan →';
+  if(newLink)newLink.textContent=newDone?'Erledigt ✓':'Neues Lernen öffnen →';
   $('#todayDueList').innerHTML=due.length?due.slice(0,6).map(i=>'<div class="today-due-item '+(i.next<today?'over':'')+'"><span class="today-due-dot"></span><span class="today-due-name">'+esc(i.name)+'</span><span class="today-due-date">'+(i.next<today?dueText(i):'Heute fällig')+'</span></div>').join(''):'<div class="today-empty">Keine Wiederholungen fällig. Nutze die Zeit für neue memorierte Abschnitte.</div>';
 }
 // Neue Lernabschnitte werden im Bereich „Neu auswendig“ erfasst.
