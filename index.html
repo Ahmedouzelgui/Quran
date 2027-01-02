@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20270102-10';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20270102-11';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -435,7 +435,7 @@ $('#adminAccess').onclick=()=>adminUnlocked?lockAdmin():unlockAdmin();
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),3000)}
 function setSync(t,c=''){const e=$('#syncState');e.textContent=t;e.className='sync '+c}
-function avatarMarkup(k){return AVATAR_POS[k]?`<span class="avatar-sprite" style="background-image:url('${AVATARS[k]}');background-position:${COMMUNITY_AVATAR_POS[k]}"></span>`:`<img src="${AVATARS[k]||AVATARS.cat}" alt="">`}
+function avatarMarkup(k){return AVATAR_POS[k]?`<span class="avatar-sprite" style="background-image:url('${COMMUNITY_AVATAR_SPRITE}');background-position:${AVATAR_POS[k]}"></span>`:`<img src="${AVATARS[k]||AVATARS.cat}" alt="">`}
 
 async function loadProfiles(){let result=null,lastError=null;for(let attempt=0;attempt<4;attempt++){try{result=await db.from('profiles').select('*').order('created_at');if(!result.error)break;lastError=result.error}catch(e){lastError=e}if(attempt<3)await new Promise(resolve=>setTimeout(resolve,700*(attempt+1)))}if(!result||result.error){const msg=lastError?.message||'Unbekannter Ladefehler';$('#profileGrid').innerHTML='<div class="empty">Profile konnten nicht geladen werden.<br><small>'+esc(msg)+'</small><br><button class="btn primary" id="retryProfiles">Erneut versuchen</button></div><button class="profile-tile" data-add-profile><div class="avatar add-avatar">+</div><span>Profil hinzufügen</span></button>';$('#profileScreen').hidden=false;$('#retryProfiles')?.addEventListener('click',loadProfiles);return}profiles=result.data||[];if(activeProfile&&(!profiles.some(p=>p.id===activeProfile)||!isProfileAuthenticated(activeProfile))){activeProfile=null;authenticatedProfile=null;localStorage.removeItem('hifz-active-profile');localStorage.removeItem('hifz-authenticated-profile')}renderProfiles();if(activeProfile&&profiles.some(p=>p.id===activeProfile)){setProfileIcon();subscribe();await reloadAll()}else $('#profileScreen').hidden=false}
 let memorizationLogs=[],dailyGoal={unit:'verses',amount:5},notificationRows=[],dailyActivity=[],currentSurahNum=null,verseProgress=[],dailyPageProgress=null;
