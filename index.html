@@ -14,7 +14,7 @@
 <title>Qurʾān Ḥifẓ</title>
 <script>
 // Erzwingt nach jeder Veröffentlichung eine frische HTML-Version, auch in installierten iOS-Web-Apps.
-(()=>{const v='20261231-14';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
+(()=>{const v='20270102-01';const u=new URL(location.href);if(u.searchParams.get('appv')!==v){u.searchParams.set('appv',v);location.replace(u.href)}})();
 </script>
 
 <style>
@@ -1022,7 +1022,7 @@ setInterval(()=>{if(activeProfile)checkDailyReminder()},15*60*1000);
    if(streak.best>=7)badges.push('🔥 7-Tage-Serie');
    if(streak.best>=30)badges.push('🏆 30-Tage-Serie');
    return {...p,pages,dailyMap,activeDays,streak,totalPages,verseCount,goal,unit,surah,badges};
-  }).sort((a,b)=>b.pages-a.pages||b.activeDays-a.activeDays||b.streak.current-a.streak.current);
+  }).sort((a,b)=>communityMode==='streak'?(b.streak.current-a.streak.current||b.streak.best-a.streak.best||b.pages-a.pages):(b.pages-a.pages||b.activeDays-a.activeDays||b.streak.current-a.streak.current));
   const title=communityMode==='pages'?'Seiten gelernt':'Streak-Challenge';
   root.innerHTML='<div class="community-dashboard">'+
    '<div class="community-toolbar"><h2>Community-Challenges</h2><div class="community-tabs">'+periods.map(n=>'<button data-community-period="'+n+'" class="'+(communityPeriod===n?'active':'')+'">'+n+' Tage</button>').join('')+'</div></div>'+
