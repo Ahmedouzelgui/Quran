@@ -252,7 +252,7 @@ main,.panel{max-width:1180px;padding:22px clamp(14px,3vw,36px) 100px}
 <div class="new-goal card-surface" id="newGoalStatus"><div><div class="eyebrow">TÄGLICHES ZIEL</div><h2 id="goalSummary">5 Verse pro Tag</h2><p id="newGoalStatusText">Tagesziel noch offen</p><div id="goalProgress" class="dash-progress-bar"><i style="width:0%"></i></div></div><div class="goal-controls"><select id="goalUnit"><option value="verses">Verse</option><option value="pages">Seiten</option></select><input id="goalAmount" type="text" inputmode="decimal" value="5" aria-label="Tagesziel"><button id="saveGoal" class="btn primary">Ziel speichern</button></div><div id="pageGoalControls" class="page-goal-controls" hidden><label for="pageGoalAmount">Heute gelernte Seiten</label><input id="pageGoalAmount" type="text" inputmode="decimal" value="0,5"><span id="pageGoalProgress"></span><button id="completePageGoal" class="btn primary">0,5 Seiten als erledigt markieren</button></div></div><article class="card-surface current-surah-card"><div class="section-title"><div><div class="eyebrow">DEIN AKTUELLER LERNABSCHNITT</div><h2>Sure und Verse</h2></div></div><div class="current-surah-tools"><label for="currentSurahSelect">Aktuelle Sure</label><select id="currentSurahSelect"><option value="">Sure auswählen</option></select></div><p class="verse-summary" id="verseSummary">Wähle die Sure, an der du gerade lernst.</p><div id="verseChecklist" class="verse-grid"></div></article>
 <div class="new-stats" id="newStats"></div>
 <article class="card-surface"><div class="section-title"><div><div class="eyebrow">VERLAUF</div><h2>Neu gelernt pro Tag</h2></div><span class="muted tiny">Letzte 30 Tage</span></div><div id="newChart" class="new-chart"></div></article>
-<article class="card-surface"><div class="section-title"><div><div class="eyebrow">GEMEINSAM LERNEN</div><h2>Dein Vergleich mit Freunden</h2></div></div><div id="newFriends"></div></article>
+
 <article class="card-surface"><div class="section-title"><div><div class="eyebrow">DEINE EINTRÄGE</div><h2>Zuletzt auswendig gelernt</h2></div></div><div id="newHistory"></div></article></section>
 <dialog id="memorizeDialog"><div class="dlg-head">Neuen Lernabschnitt eintragen</div><div class="dlg-body"><div class="field"><label>Sure</label><select id="memorizeSurah"></select></div><div class="field"><label>Von Vers</label><input id="memorizeFrom" type="number" min="1" value="1"></div><div class="field"><label>Bis Vers</label><input id="memorizeTo" type="number" min="1" value="5"></div><div class="field"><label>Seiten (optional, sonst automatisch)</label><input id="memorizePages" type="number" min="0" step="0.1" placeholder="Automatische Berechnung nach Madani-Muṣḥaf"></div><div class="field"><label>Datum</label><input id="memorizeDate" type="date"></div></div><div class="dlg-foot"><button class="btn" data-close="memorizeDialog">Abbrechen</button><button id="saveMemorize" class="btn primary">Speichern</button></div></dialog>
 <dialog id="notificationsDialog"><div class="dlg-head">Benachrichtigungen</div><div class="dlg-body"><p class="muted">Hinweise zu fälligen Wiederholungen und neuen Suren deiner Lernpartner.</p><div class="field"><button id="enableNotifications" class="btn">Browser-Benachrichtigungen aktivieren</button></div><div id="notificationList"></div></div><div class="dlg-foot"><button class="btn primary" data-close="notificationsDialog">Schließen</button></div></dialog>
@@ -950,5 +950,120 @@ function pushReminder(title,body){if('Notification'in window&&Notification.permi
 function checkDailyReminder(){if(!activeProfile)return;const now=new Date(),day=TODAY(),due=items.filter(x=>x.next&&x.next<=day);if(now.getHours()<12&&due.length&&localStorage.getItem('hifz-morning-'+activeProfile)!==day&&(!('Notification'in window)||Notification.permission==='granted')){localStorage.setItem('hifz-morning-'+activeProfile,day);pushReminder('Sabahul kheir! Vergiss den Qurʾān nicht',due.length+' Wiederholungen warten heute auf dich.')}if(now.getHours()>=20&&due.length&&localStorage.getItem('hifz-evening-'+activeProfile)!==day&&(!('Notification'in window)||Notification.permission==='granted')){localStorage.setItem('hifz-evening-'+activeProfile,day);pushReminder('Noch etwas offen',due.length+' Wiederholungen sind heute noch nicht erledigt.')}}
 
 setInterval(()=>{if(activeProfile)checkDailyReminder()},15*60*1000);
+
+/* ===== Community: transparente Lern-Challenges ===== */
+(function(){
+ const communityStyle=document.createElement('style');
+ communityStyle.textContent=`
+ .community-dashboard{display:grid;gap:14px;margin:0 0 22px}
+ .community-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+ .community-toolbar h2{margin:0;font-size:19px;letter-spacing:-.04em}
+ .community-tabs{display:flex;gap:4px;padding:4px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+ .community-tabs button{border:0;background:transparent;color:var(--muted);padding:7px 11px;border-radius:8px;font-weight:800;font-size:11px}
+ .community-tabs button.active{background:var(--green);color:white}
+ .community-ranking{display:grid;gap:8px}
+ .community-person{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:13px;min-width:0}
+ .community-person-top{display:flex;align-items:center;gap:10px}
+ .community-person-top .f-av{width:42px;height:42px;flex-basis:42px}
+ .community-person-meta{flex:1;min-width:0}.community-person-meta b{display:block;font-size:14px}
+ .community-person-meta small{display:block;color:var(--muted);font-size:11px}
+ .community-rank{font-size:19px;font-weight:950;min-width:24px;color:var(--muted)}
+ .community-pages{font-size:19px;font-weight:950;white-space:nowrap}.community-pages small{font-size:10px;color:var(--muted)}
+ .community-metrics{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+ .community-metric{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:10px;color:var(--muted)}
+ .community-metric b{color:var(--text);font-size:12px}
+ .community-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+ .community-day{min-width:0;text-align:center;border-radius:8px;padding:6px 2px;background:var(--bg);border:1px solid var(--line)}
+ .community-day b{display:block;font-size:10px;line-height:1.25}
+ .community-day small{display:block;font-size:8px;color:var(--muted);margin-top:3px;white-space:nowrap}
+ .community-day.done{background:color-mix(in srgb,var(--green) 18%,var(--card));border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+ .community-day.missed{background:color-mix(in srgb,var(--red) 12%,var(--card));border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+ .community-day.today{outline:2px solid var(--yellow);outline-offset:1px}
+ .community-day.review-only{background:color-mix(in srgb,var(--yellow) 15%,var(--card))}
+ .community-day-legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:10px;margin-top:8px}
+ .community-awards{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+ .community-award{border:1px solid color-mix(in srgb,var(--yellow) 40%,var(--line));background:color-mix(in srgb,var(--yellow) 12%,var(--card));border-radius:99px;padding:4px 8px;font-size:10px;font-weight:800}
+ .community-person-details{font-size:11px;color:var(--muted);margin-top:8px}
+ .community-person-details b{color:var(--text)}
+ .community-section{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:14px}
+ .community-section h3{margin:0 0 10px;font-size:14px}
+ @media(max-width:520px){.community-person{padding:10px}.community-day{padding:5px 1px}.community-day b{font-size:9px}.community-day small{font-size:7px}.community-pages{font-size:16px}}
+ `;
+ document.head.appendChild(communityStyle);
+ const periods=[7,14,30];
+ let communityPeriod=14,communityMode='pages',communityCache=null;
+ const fmtN=n=>Number(n||0).toLocaleString('de-DE',{maximumFractionDigits:2});
+ const dateShift=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return toISO(d)};
+ const dayLabel=iso=>new Date(iso+'T12:00:00').toLocaleDateString('de-DE',{weekday:'short',day:'2-digit'});
+ function streakStats(days){const set=new Set(days),today=TODAY();let cursor=set.has(today)?today:addDays(today,-1),current=0;while(set.has(cursor)){current++;cursor=addDays(cursor,-1)}let best=0,run=0,prev=null;[...set].sort().forEach(d=>{run=prev&&diffDays(d,prev)===1?run+1:1;best=Math.max(best,run);prev=d});return{current,best}}
+ function renderCommunityDashboard(data){
+  const root=$('#communityDashboard');if(!root)return;
+  const start=dateShift(communityPeriod-1),days=Array.from({length:communityPeriod},(_,i)=>dateShift(communityPeriod-1-i));
+  const ranked=data.map(p=>{
+   const logs=p.logs.filter(x=>x.learned_on>=start&&x.learned_on<=TODAY());
+   const progress=p.progress.filter(x=>x.completed_on>=start&&x.completed_on<=TODAY());
+   const pages=aggregateLearnedPages(logs,progress);
+   const dailyMap=new Map();
+   days.forEach(day=>{const dl=p.logs.filter(x=>x.learned_on===day),dp=p.progress.filter(x=>x.completed_on===day);dailyMap.set(day,aggregateLearnedPages(dl,dp))});
+   const learningDays=new Set([...p.logs.map(x=>x.learned_on),...p.progress.map(x=>x.completed_on)].filter(Boolean));
+   const activeDays=days.filter(day=>learningDays.has(day)).length;
+   const streak=streakStats([...p.daily.filter(x=>x.activity_type==='memorized'||x.activity_type==='review').map(x=>x.activity_date),...p.logs.map(x=>x.learned_on),...p.progress.map(x=>x.completed_on)]);
+   const totalPages=aggregateLearnedPages(p.logs,p.progress);
+   const verseCount=new Set([...p.logs.flatMap(x=>Array.from({length:Math.max(0,Number(x.ayah_to)-Number(x.ayah_from)+1)},(_,i)=>x.surah_num+':'+(Number(x.ayah_from)+i))),...p.progress.map(x=>x.surah_num+':'+x.ayah_num)]).size;
+   const goal=p.goal?.unit==='pages'?Number(p.goal.amount||0):Number(p.goal?.amount||0);
+   const unit=p.goal?.unit==='pages'?'Seiten':'Verse';
+   const surah=p.current?SURAHS[Number(p.current.surah_num)-1]?.name:'Nicht eingestellt';
+   const badges=[];
+   if(totalPages>=1)badges.push('📖 Erste Seite');
+   if(totalPages>=10)badges.push('📚 10 Seiten');
+   if(totalPages>=30)badges.push('🏅 30 Seiten');
+   if(verseCount>=100)badges.push('💯 100 Verse');
+   if(verseCount>=500)badges.push('⭐ 500 Verse');
+   if(streak.best>=7)badges.push('🔥 7-Tage-Serie');
+   if(streak.best>=30)badges.push('🏆 30-Tage-Serie');
+   return {...p,pages,dailyMap,activeDays,streak,totalPages,verseCount,goal,unit,surah,badges};
+  }).sort((a,b)=>b.pages-a.pages||b.activeDays-a.activeDays||b.streak.current-a.streak.current);
+  const title=communityMode==='pages'?'Seiten gelernt':'Streak-Challenge';
+  root.innerHTML='<div class="community-dashboard">'+
+   '<div class="community-toolbar"><h2>Community-Challenges</h2><div class="community-tabs">'+periods.map(n=>'<button data-community-period="'+n+'" class="'+(communityPeriod===n?'active':'')+'">'+n+' Tage</button>').join('')+'</div></div>'+
+   '<div class="community-toolbar"><div><b>'+title+'</b><div class="community-person-details">Vergleichszeitraum: '+fmt(start)+' bis '+fmt(TODAY())+'</div></div><div class="community-tabs"><button data-community-mode="pages" class="'+(communityMode==='pages'?'active':'')+'">Seiten</button><button data-community-mode="streak" class="'+(communityMode==='streak'?'active':'')+'">Streak</button></div></div>'+
+   '<section class="community-section"><h3>'+(communityMode==='pages'?'Rangliste · neu gelernte Seiten':'Rangliste · längste aktuelle Serie')+'</h3><div class="community-ranking">'+ranked.map((p,i)=>'<article class="community-person"><div class="community-person-top"><span class="community-rank">'+(i+1)+'.</span><div class="f-av">'+avatarMarkup(p.profile.avatar||'cat')+'</div><div class="community-person-meta"><b>'+esc(p.profile.name)+(p.profile.id===activeProfile?' · Du':'')+'</b><small>'+p.surah+'</small></div><div class="community-pages">'+(communityMode==='pages'?fmtN(p.pages)+' <small>Seiten</small>':p.streak.current+' <small>Tage</small>')+'</div></div>'+
+   '<div class="community-metrics"><span class="community-metric"><b>'+fmtN(p.pages)+' S.</b> im Zeitraum</span><span class="community-metric"><b>'+p.activeDays+'/'+communityPeriod+'</b> Lerntage</span><span class="community-metric"><b>'+p.streak.current+'</b> aktuelle Streak</span><span class="community-metric"><b>'+p.streak.best+'</b> Rekord</span></div>'+
+   '<div class="community-days">'+days.map(day=>{const value=p.dailyMap.get(day)||0,has=value>0,cls=has?'done':'missed',today=day===TODAY()?' today':'';return '<div class="community-day '+cls+today+'" title="'+day+': '+fmtN(value)+' Seiten gelernt"><b>'+(has?fmtN(value)+' S.':'–')+'</b><small>'+dayLabel(day)+'</small></div>'}).join('')+'</div>'+
+   '<div class="community-day-legend"><span>Grün = gelernt</span><span>Rot = kein neues Lernen</span><span>Gelb umrandet = heute</span></div>'+
+   '<div class="community-person-details">Tagesziel: <b>'+fmtN(p.goal)+' '+p.unit+'</b> · Gesamt: <b>'+fmtN(p.totalPages)+' Seiten</b> · <b>'+p.verseCount+'</b> Verse · Durchschnitt: <b>'+fmtN(p.pages/communityPeriod)+' S./Tag</b></div>'+
+   '<div class="community-awards">'+(p.badges.length?p.badges.map(x=>'<span class="community-award">'+x+'</span>').join(''):'<span class="community-person-details">Noch keine Auszeichnung erreicht</span>')+'</div></article>').join('')+'</div></section>'+
+   '<section class="community-section"><h3>Auszeichnungen aller Lernpartner</h3><div class="community-ranking">'+ranked.map(p=>'<div class="community-person"><div class="community-person-top"><div class="f-av">'+avatarMarkup(p.profile.avatar||'cat')+'</div><div class="community-person-meta"><b>'+esc(p.profile.name)+'</b><small>'+p.badges.length+' Auszeichnungen</small></div></div><div class="community-awards">'+(p.badges.length?p.badges.map(x=>'<span class="community-award">'+x+'</span>').join(''):'<span class="community-person-details">Noch keine Auszeichnungen</span>')+'</div></div>').join('')+'</div></section></div>';
+ }
+ async function loadCommunityDashboard(){
+  const root=$('#communityDashboard');if(!root)return;
+  root.innerHTML='<div class="empty">Community-Daten werden geladen …</div>';
+  const [pr,lr,vr,dr,gr,cr]=await Promise.all([
+   db.from('profiles').select('id,name,avatar').order('created_at'),
+   db.from('memorization_logs').select('profile_id,surah_num,ayah_from,ayah_to,pages,learned_on,created_at'),
+   db.from('memorization_verse_progress').select('profile_id,surah_num,ayah_num,completed_on'),
+   db.from('daily_hifz_activity').select('profile_id,activity_date,activity_type'),
+   db.from('memorization_goals').select('profile_id,unit,amount'),
+   db.from('hifz_current_progress').select('profile_id,surah_num')
+  ]);
+  const err=[pr,lr,vr,dr,gr,cr].find(x=>x.error);if(err){root.innerHTML='<div class="empty">Community-Daten konnten nicht geladen werden: '+esc(err.error.message)+'</div>';return}
+  const ids=(pr.data||[]).filter(p=>canSeeChaymae()||!isChaymaeId(p.id));
+  communityCache=ids.map(profile=>({profile,logs:(lr.data||[]).filter(x=>x.profile_id===profile.id),progress:(vr.data||[]).filter(x=>x.profile_id===profile.id),daily:(dr.data||[]).filter(x=>x.profile_id===profile.id),goal:(gr.data||[]).find(x=>x.profile_id===profile.id),current:(cr.data||[]).find(x=>x.profile_id===profile.id)}));
+  renderCommunityDashboard(communityCache);
+ }
+ const oldRenderFriends=renderFriends;
+ renderFriends=function(){
+  const box=$('#friendsBox');if(!box)return;
+  box.innerHTML='<div class="pagehead"><div><div class="eyebrow">GEMEINSAM LERNEN</div><h1>Community</h1><p>Transparente Lernfortschritte, tägliche Challenges und Auszeichnungen.</p></div></div><div id="communityDashboard"></div><article class="card-surface"><div class="section-title"><h2>Aktivitäten</h2></div><div id="communityFeed"></div></article>';
+  loadCommunityDashboard();loadCommunityActivity();
+ };
+ const oldLoadCommunityActivity=loadCommunityActivity;
+ loadCommunityActivity=async function(){await oldLoadCommunityActivity();if(communityCache&&$('#communityDashboard'))renderCommunityDashboard(communityCache)};
+ $('#friendsBox').addEventListener('click',e=>{
+  const period=e.target.closest('[data-community-period]');if(period){communityPeriod=Number(period.dataset.communityPeriod);if(communityCache)renderCommunityDashboard(communityCache);return}
+  const mode=e.target.closest('[data-community-mode]');if(mode){communityMode=mode.dataset.communityMode;if(communityCache)renderCommunityDashboard(communityCache);return}
+ });
+})();
+
 loadProfiles();
 </script></body></html>
