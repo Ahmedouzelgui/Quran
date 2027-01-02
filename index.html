@@ -578,7 +578,7 @@ function renderPlan(){
       <button class="btn icon-btn" data-edit="${i.id}" title="Bearbeiten" aria-label="Bearbeiten">✎</button>
       <button class="btn icon-btn danger" data-delete="${i.id}" title="Löschen" aria-label="Löschen">🗑</button>
     </div></article>`).join('');
-  $$$('#cards .drag-grip').forEach(b=>b.disabled=sortDue);
+  $('#cards .drag-grip').forEach(b=>b.disabled=sortDue);
   renderToday();
 }
 // ===== Übersicht =====
@@ -588,7 +588,7 @@ function scopeJuz(){return ovView==='amma'?[30]:ovView==='custom'?getCustomJuz()
 const nf=(v,d=0,fixed=false)=>(Number.isFinite(+v)?+v:0).toLocaleString('de-DE',{minimumFractionDigits:fixed?d:0,maximumFractionDigits:d});
 
 function renderOverview(){
-  $$$('#ovSwitch [data-ov]').forEach(b=>b.classList.toggle('active',b.dataset.ov===ovView));
+  $('#ovSwitch [data-ov]').forEach(b=>b.classList.toggle('active',b.dataset.ov===ovView));
   $('#pickJuz').hidden=ovView!=='custom';
   const jz=scopeJuz(),box=$('#statsBox');
 
@@ -669,7 +669,7 @@ function renderCalendar(){
   $('#calendar').innerHTML=h;
 }
 
-function renderDashboardProgress(){const host=$('#todayProgress');if(!host)return;const jz=scopeJuz();$$$('#todayOvSwitch [data-today-ov]').forEach(b=>b.classList.toggle('active',b.dataset.todayOv===ovView));if(!jz.length){host.innerHTML='<div class="empty">Ǧuzʾ auswählen, um den Fortschritt zu sehen. <button class="btn primary" id="dashPickJuz">Auswählen</button></div>';$('#dashPickJuz').onclick=openJuzPicker;return}const per=new Map();jz.forEach(j=>SEGMENTS[j-1].forEach(x=>{const p=per.get(x.num)||{pages:0};p.pages+=x.pages;per.set(x.num,p)}));let total=0,done=0;per.forEach((p,n)=>{total+=p.pages;if(marks.has(n))done+=p.pages});const pct=total?Math.min(100,done/total*100):0;host.innerHTML='<div class="dash-progress-row"><div><strong>'+nf(pct,1,true)+'%</strong><span> von '+(ovView==='all'?'dem Qurʾān':ovView==='amma'?'Ǧuzʾ ʿAmma':'deiner Auswahl')+'</span></div><span>'+nf(done,1)+' / '+nf(total,1)+' Seiten</span></div><div class="dash-progress-bar"><i style="width:'+pct+'%"></i></div>'}
+function renderDashboardProgress(){const host=$('#todayProgress');if(!host)return;const jz=scopeJuz();$('#todayOvSwitch [data-today-ov]').forEach(b=>b.classList.toggle('active',b.dataset.todayOv===ovView));if(!jz.length){host.innerHTML='<div class="empty">Ǧuzʾ auswählen, um den Fortschritt zu sehen. <button class="btn primary" id="dashPickJuz">Auswählen</button></div>';$('#dashPickJuz').onclick=openJuzPicker;return}const per=new Map();jz.forEach(j=>SEGMENTS[j-1].forEach(x=>{const p=per.get(x.num)||{pages:0};p.pages+=x.pages;per.set(x.num,p)}));let total=0,done=0;per.forEach((p,n)=>{total+=p.pages;if(marks.has(n))done+=p.pages});const pct=total?Math.min(100,done/total*100):0;host.innerHTML='<div class="dash-progress-row"><div><strong>'+nf(pct,1,true)+'%</strong><span> von '+(ovView==='all'?'dem Qurʾān':ovView==='amma'?'Ǧuzʾ ʿAmma':'deiner Auswahl')+'</span></div><span>'+nf(done,1)+' / '+nf(total,1)+' Seiten</span></div><div class="dash-progress-bar"><i style="width:'+pct+'%"></i></div>'}
 $('#todayOvSwitch').onclick=e=>{const b=e.target.closest('[data-today-ov]');if(!b)return;ovView=b.dataset.todayOv;localStorage.setItem('hifz-ov-view',ovView);if(ovView==='custom'&&!getCustomJuz().length)openJuzPicker();renderDashboardProgress();renderOverview()};
 function renderAll(){renderPlan();renderOverview();renderDashboardProgress();renderCalendar()}
 async function saveItemRow(row){setSync('Wird gespeichert …');const {error}=await db.from('hifz_items').upsert(row);if(error){toast(error.message);setSync('Fehler','err');return false}setSync('Gespeichert','ok');return true}
@@ -681,7 +681,7 @@ $('#profileGrid').onclick=async e=>{const p=e.target.closest('[data-profile]'),a
 $('#manageProfiles').onclick=()=>{if(!adminUnlocked)return;$('#manageProfiles').dataset.on=$('#manageProfiles').dataset.on==='1'?'0':'1';$('#manageProfiles').textContent=$('#manageProfiles').dataset.on==='1'?'Fertig':'Profile verwalten';renderProfiles()};
 $('#saveProfile').onclick=async()=>{const name=$('#profileName').value.trim(),newPassword=$('#profileNewPassword').value;if(!name)return toast('Bitte einen Namen eingeben.');if(selectedAvatar==='lion'&&name.toLocaleLowerCase('de-DE')!=='ahmed')return toast('Nur Ahmed der Löwe ist.');if(selectedAvatar==='saturn'&&!isChaymaeId(editingProfile))return toast('Dieser Avatar ist ausschließlich für Chaymae.');const existing=editingProfile?profiles.find(x=>x.id===editingProfile):null;if(existing&&!canEditProfile(existing))return toast('Bitte zuerst mit diesem Konto anmelden.');if(existing?.admin_locked&&!adminUnlocked&&(name!==existing.name||selectedAvatar!==existing.avatar))return toast('Sprich mit dem Admin: Ahmed');if(!existing&&newPassword.length<6)return toast('Für ein neues Konto ist ein Passwort mit mindestens 6 Zeichen erforderlich.');let fields={name,avatar:selectedAvatar};if(newPassword){if(newPassword.length<6)return toast('Das Passwort muss mindestens 6 Zeichen haben.');const salt=crypto.randomUUID();fields.password_salt=salt;fields.password_hash=await deriveProfilePassword(newPassword,salt)}if(adminUnlocked&&existing)fields.admin_locked=true;const q=existing?db.from('profiles').update(fields).eq('id',existing.id).select().single():db.from('profiles').insert(fields).select().single();const {data,error}=await q;if(error)return alert('Profil konnte nicht gespeichert werden:\n'+error.message);$('#profileDialog').close();await loadProfiles();if(!existing){await completeProfileLogin(data)}else{if(activeProfile===existing.id){const updated=profiles.find(x=>x.id===existing.id);if(updated)setProfileIcon()}toast(adminUnlocked?'Profiländerung durch Admin gespeichert.':'Profil gespeichert.')}};
 $('#profileBtn').onclick=()=>{$('#profileScreen').hidden=false;renderProfiles()};
-$$$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
+$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
 
 // ===== Navigation =====
 function navigateToView(v){if(!['today','plan','new','overview','friends','calendar'].includes(v))return;$$('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.view===v));['today','plan','new','overview','friends','calendar'].forEach(k=>$('#'+k+'Panel').hidden=v!==k);if(v==='today')renderToday();if(v==='plan')renderPlan();if(v==='calendar')renderCalendar();if(v==='overview')renderOverview();if(v==='friends')renderFriends();if(v==='new')renderNewMemorization()}
@@ -706,14 +706,14 @@ $('#juzNone').onclick=()=>{juzSel.clear();renderJuzPicks()};
 $('#saveJuz').onclick=()=>{localStorage.setItem(customKey(),JSON.stringify([...juzSel].sort((a,b)=>a-b)));$('#juzDialog').close();renderOverview();renderDashboardProgress()};
 
 // ===== Kalender: Monat & Drag =====
-$$$('[data-month]').forEach(b=>b.onclick=()=>{if(b.dataset.month==='0'){month=new Date();month.setDate(1)}else month.setMonth(month.getMonth()+ +b.dataset.month);renderCalendar()});
+$('[data-month]').forEach(b=>b.onclick=()=>{if(b.dataset.month==='0'){month=new Date();month.setDate(1)}else month.setMonth(month.getMonth()+ +b.dataset.month);renderCalendar()});
 async function moveItem(id,date){const i=items.find(x=>x.id===id);if(i&&await saveItemRow({...i,next:date,updated_at:new Date().toISOString()}))await reloadAll()}
 let dragId=null,touch=null,hold=null;
 $('#calendar').addEventListener('dragstart',e=>{const x=e.target.closest('[data-event]');if(x)dragId=x.dataset.event});
-$('#calendar').addEventListener('dragover',e=>{const d=e.target.closest('.day');if(d){e.preventDefault();$$$('.day.drop').forEach(x=>x.classList.remove('drop'));d.classList.add('drop')}});
+$('#calendar').addEventListener('dragover',e=>{const d=e.target.closest('.day');if(d){e.preventDefault();$('.day.drop').forEach(x=>x.classList.remove('drop'));d.classList.add('drop')}});
 $('#calendar').addEventListener('drop',e=>{const d=e.target.closest('.day');if(d&&dragId){e.preventDefault();moveItem(dragId,d.dataset.date);dragId=null}});
 $('#calendar').addEventListener('pointerdown',e=>{const x=e.target.closest('[data-event]');if(!x||e.pointerType==='mouse')return;hold=setTimeout(()=>{const r=x.getBoundingClientRect();touch={id:x.dataset.event,el:x,p:e.pointerId,ox:e.clientX-r.left,oy:e.clientY-r.top};x.classList.add('dragging');x.setPointerCapture?.(e.pointerId)},450)});
-$('#calendar').addEventListener('pointermove',e=>{if(!touch||e.pointerId!==touch.p)return;e.preventDefault();touch.el.style.left=e.clientX-touch.ox+'px';touch.el.style.top=e.clientY-touch.oy+'px';touch.el.style.visibility='hidden';const u=document.elementFromPoint(e.clientX,e.clientY);touch.el.style.visibility='';$$$('.day.drop').forEach(x=>x.classList.remove('drop'));u?.closest('.day')?.classList.add('drop')},{passive:false});
+$('#calendar').addEventListener('pointermove',e=>{if(!touch||e.pointerId!==touch.p)return;e.preventDefault();touch.el.style.left=e.clientX-touch.ox+'px';touch.el.style.top=e.clientY-touch.oy+'px';touch.el.style.visibility='hidden';const u=document.elementFromPoint(e.clientX,e.clientY);touch.el.style.visibility='';$('.day.drop').forEach(x=>x.classList.remove('drop'));u?.closest('.day')?.classList.add('drop')},{passive:false});
 async function endTouch(e){clearTimeout(hold);if(!touch||e.pointerId!==touch.p)return;touch.el.style.visibility='hidden';const d=document.elementFromPoint(e.clientX,e.clientY)?.closest('.day');touch.el.style.visibility='';const id=touch.id;touch.el.classList.remove('dragging');touch.el.style.left=touch.el.style.top='';touch=null;if(d)await moveItem(id,d.dataset.date)}
 $('#calendar').addEventListener('pointerup',endTouch);
 $('#calendar').addEventListener('pointercancel',()=>{clearTimeout(hold);if(touch){touch.el.classList.remove('dragging');touch.el.style.left=touch.el.style.top='';touch=null}});
