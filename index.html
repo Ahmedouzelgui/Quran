@@ -152,7 +152,7 @@ main,.panel{max-width:1180px;padding:22px clamp(14px,3vw,36px) 100px}
 .cards .c-main{flex:1 1 190px}
 .cards .c-dates{font-size:11px}
 .cards .c-act{gap:6px}
-.cards .card.dragging-card{opacity:.42;transform:scale(.985)}
+.cards .card.dragging-card{opacity:.42;transform:scale(.985);z-index:2}.cards .drag-grip{touch-action:none;user-select:none;-webkit-user-select:none}
 .cards .card.drop-target{outline:2px solid var(--green);outline-offset:2px}
 .drag-grip{border:0;background:#ffffff30;color:inherit;border-radius:7px;width:25px;height:28px;font-size:15px;cursor:grab;touch-action:none}
 .cards .card .drag-grip{flex:0 0 25px}
@@ -504,6 +504,41 @@ function renderPlan(){
   $$('#cards .drag-grip').forEach(b=>b.disabled=sortDue);
   renderToday();
 }
+
+// Eigene Reihenfolge im Wiederholungsplan per Drag & Drop ändern.
+let planDrag=null;
+const planCards=$('#cards');
+planCards.addEventListener('pointerdown',e=>{
+  const grip=e.target.closest('[data-drag-grip]');
+  if(!grip||sortDue||e.button>0)return;
+  const card=grip.closest('[data-sort-id]');if(!card)return;
+  e.preventDefault();
+  planDrag={id:card.dataset.sortId,pointerId:e.pointerId,card,moved:false};
+  card.classList.add('dragging-card');
+  grip.setPointerCapture?.(e.pointerId);
+});
+planCards.addEventListener('pointermove',e=>{
+  if(!planDrag||e.pointerId!==planDrag.pointerId)return;
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#cards [data-sort-id]');
+  if(!target||target===planDrag.card)return;
+  const r=target.getBoundingClientRect();
+  const before=e.clientY<r.top+r.height/2;
+  planCards.insertBefore(planDrag.card,before?target:target.nextSibling);
+  planDrag.moved=true;
+});
+async function finishPlanDrag(e){
+  if(!planDrag||e.pointerId!==planDrag.pointerId)return;
+  const moved=planDrag.moved;
+  planDrag.card.classList.remove('dragging-card');
+  planDrag=null;
+  if(!moved)return;
+  const ordered=[...planCards.querySelectorAll('[data-sort-id]')].map((el,index)=>({id:el.dataset.sortId,sort_num:index}));
+  const byId=new Map(items.map(item=>[String(item.id),item]));
+  for(const entry of ordered){const item=byId.get(String(entry.id));if(item&&Number(item.sort_num)!==entry.sort_num){if(!await saveItemRow({...item,sort_num:entry.sort_num,updated_at:new Date().toISOString()})){await reloadAll();return}}}
+  await reloadAll();
+}
+planCards.addEventListener('pointerup',finishPlanDrag);
+planCards.addEventListener('pointercancel',e=>{if(planDrag&&e.pointerId===planDrag.pointerId){planDrag.card.classList.remove('dragging-card');planDrag=null}});
 // ===== Übersicht =====
 function customKey(){return 'hifz-custom-juz-'+(activeProfile||'none')}
 function getCustomJuz(){try{const a=JSON.parse(localStorage.getItem(customKey())||'[]');return Array.isArray(a)?[...new Set(a.map(Number))].filter(n=>n>=1&&n<=30).sort((x,y)=>x-y):[]}catch(e){return[]}}
