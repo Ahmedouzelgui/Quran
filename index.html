@@ -1015,6 +1015,7 @@ setInterval(()=>{if(activeProfile)checkDailyReminder()},15*60*1000);
  `;
  document.head.appendChild(communityStyle);
  const periods=[7,14,30];
+ const COMMUNITY_START='2027-01-01';
  let communityPeriod=14,communityMode='pages',communityCache=null;
  const fmtN=n=>Number(n||0).toLocaleString('de-DE',{maximumFractionDigits:2});
  const dateShift=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return toISO(d)};
@@ -1022,18 +1023,21 @@ setInterval(()=>{if(activeProfile)checkDailyReminder()},15*60*1000);
  function streakStats(days){const set=new Set(days),today=TODAY();let cursor=set.has(today)?today:addDays(today,-1),current=0;while(set.has(cursor)){current++;cursor=addDays(cursor,-1)}let best=0,run=0,prev=null;[...set].sort().forEach(d=>{run=prev&&diffDays(d,prev)===1?run+1:1;best=Math.max(best,run);prev=d});return{current,best}}
  function renderCommunityDashboard(data){
   const root=$('#communityDashboard');if(!root)return;
-  const start=dateShift(communityPeriod-1),days=Array.from({length:communityPeriod},(_,i)=>dateShift(communityPeriod-1-i));
+  const rollingStart=dateShift(communityPeriod-1),start=rollingStart<COMMUNITY_START?COMMUNITY_START:rollingStart,today=TODAY();
+  const days=[];for(let day=start;day<=today;day=addDays(day,1))days.push(day);
   const ranked=data.map(p=>{
-   const logs=p.logs.filter(x=>x.learned_on>=start&&x.learned_on<=TODAY());
-   const progress=p.progress.filter(x=>x.completed_on>=start&&x.completed_on<=TODAY());
+   const communityLogs=p.logs.filter(x=>x.learned_on>=COMMUNITY_START&&x.learned_on<=today);
+   const communityProgress=p.progress.filter(x=>x.completed_on>=COMMUNITY_START&&x.completed_on<=today);
+   const logs=communityLogs.filter(x=>x.learned_on>=start);
+   const progress=communityProgress.filter(x=>x.completed_on>=start);
    const pages=aggregateLearnedPages(logs,progress);
    const dailyMap=new Map();
-   days.forEach(day=>{const dl=p.logs.filter(x=>x.learned_on===day),dp=p.progress.filter(x=>x.completed_on===day);dailyMap.set(day,aggregateLearnedPages(dl,dp))});
-   const learningDays=new Set([...p.logs.map(x=>x.learned_on),...p.progress.map(x=>x.completed_on)].filter(Boolean));
+   days.forEach(day=>{const dl=communityLogs.filter(x=>x.learned_on===day),dp=communityProgress.filter(x=>x.completed_on===day);dailyMap.set(day,aggregateLearnedPages(dl,dp))});
+   const learningDays=new Set([...communityLogs.map(x=>x.learned_on),...communityProgress.map(x=>x.completed_on)].filter(Boolean));
    const activeDays=days.filter(day=>learningDays.has(day)).length;
-   const streak=streakStats([...p.daily.filter(x=>x.activity_type==='memorized'||x.activity_type==='review').map(x=>x.activity_date),...p.logs.map(x=>x.learned_on),...p.progress.map(x=>x.completed_on)]);
-   const totalPages=aggregateLearnedPages(p.logs,p.progress);
-   const verseCount=new Set([...p.logs.flatMap(x=>Array.from({length:Math.max(0,Number(x.ayah_to)-Number(x.ayah_from)+1)},(_,i)=>x.surah_num+':'+(Number(x.ayah_from)+i))),...p.progress.map(x=>x.surah_num+':'+x.ayah_num)]).size;
+   const streak=streakStats([...p.daily.filter(x=>x.activity_date>=COMMUNITY_START&&x.activity_date<=today&&(x.activity_type==='memorized'||x.activity_type==='review')).map(x=>x.activity_date),...communityLogs.map(x=>x.learned_on),...communityProgress.map(x=>x.completed_on)]);
+   const totalPages=aggregateLearnedPages(communityLogs,communityProgress);
+   const verseCount=new Set([...communityLogs.flatMap(x=>Array.from({length:Math.max(0,Number(x.ayah_to)-Number(x.ayah_from)+1)},(_,i)=>x.surah_num+':'+(Number(x.ayah_from)+i))),...communityProgress.map(x=>x.surah_num+':'+x.ayah_num)]).size;
    const goal=p.goal?.unit==='pages'?Number(p.goal.amount||0):Number(p.goal?.amount||0);
    const unit=p.goal?.unit==='pages'?'Seiten':'Verse';
    const surah=p.current?SURAHS[Number(p.current.surah_num)-1]?.name:'Nicht eingestellt';
@@ -1050,7 +1054,7 @@ setInterval(()=>{if(activeProfile)checkDailyReminder()},15*60*1000);
   const title=communityMode==='pages'?'Seiten gelernt':'Streak-Challenge';
   root.innerHTML='<div class="community-dashboard">'+
    '<div class="community-toolbar"><h2>Community-Challenges</h2><div class="community-tabs">'+periods.map(n=>'<button data-community-period="'+n+'" class="'+(communityPeriod===n?'active':'')+'">'+n+' Tage</button>').join('')+'</div></div>'+
-   '<div class="community-toolbar"><div><b>'+title+'</b><div class="community-person-details">Vergleichszeitraum: '+fmt(start)+' bis '+fmt(TODAY())+'</div></div><div class="community-tabs"><button data-community-mode="pages" class="'+(communityMode==='pages'?'active':'')+'">Seiten</button><button data-community-mode="streak" class="'+(communityMode==='streak'?'active':'')+'">Streak</button></div></div>'+
+   '<div class="community-toolbar"><div><b>'+title+'</b><div class="community-person-details">Vergleichszeitraum: '+fmt(start)+' bis '+fmt(today)+' · Community-Start: 01.01.2027</div></div><div class="community-tabs"><button data-community-mode="pages" class="'+(communityMode==='pages'?'active':'')+'">Seiten</button><button data-community-mode="streak" class="'+(communityMode==='streak'?'active':'')+'">Streak</button></div></div>'+
    '<section class="community-section"><h3>'+(communityMode==='pages'?'Rangliste · neu gelernte Seiten':'Rangliste · längste aktuelle Serie')+'</h3><div class="community-ranking">'+ranked.map((p,i)=>'<article class="community-person"><div class="community-person-top"><span class="community-rank">'+(i+1)+'.</span><div class="f-av">'+avatarMarkup(p.profile.avatar||'cat')+'</div><div class="community-person-meta"><b>'+esc(p.profile.name)+(p.profile.id===activeProfile?' · Du':'')+'</b><small>'+p.surah+'</small></div><div class="community-pages">'+(communityMode==='pages'?fmtN(p.pages)+' <small>Seiten</small>':p.streak.current+' <small>Tage</small>')+'</div></div>'+
    '<div class="community-metrics"><span class="community-metric"><b>'+fmtN(p.pages)+' S.</b> im Zeitraum</span><span class="community-metric"><b>'+p.activeDays+'/'+communityPeriod+'</b> Lerntage</span><span class="community-metric"><b>'+p.streak.current+'</b> aktuelle Streak</span><span class="community-metric"><b>'+p.streak.best+'</b> Rekord</span></div>'+
    '<div class="community-days">'+days.map(day=>{const value=p.dailyMap.get(day)||0,has=value>0,cls=has?'done':'missed',today=day===TODAY()?' today':'';return '<div class="community-day '+cls+today+'" title="'+day+': '+fmtN(value)+' Seiten gelernt"><b>'+(has?fmtN(value)+' S.':'–')+'</b><small>'+dayLabel(day)+'</small></div>'}).join('')+'</div>'+
