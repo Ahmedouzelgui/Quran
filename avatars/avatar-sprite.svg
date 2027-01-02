@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 384">
+<defs>
+ <linearGradient id="fur" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".48" stop-color="var(--fur)"/><stop offset="1" stop-color="var(--fur-dark)"/></linearGradient>
+ <linearGradient id="cloth" x2=".8" y2="1"><stop stop-color="var(--robe-light)"/><stop offset="1" stop-color="var(--robe)"/></linearGradient>
+ <linearGradient id="cap" x2="0" y2="1"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#c5a36d"/></linearGradient>
+ <radialGradient id="shine" cx=".28" cy=".2" r=".8"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></radialGradient>
+ <filter id="shadow" x="-35%" y="-30%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/><feOffset dy="3" result="o"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="base">
+  <path d="M32 88Q34 73 47 73H81Q94 73 96 88L103 116H25Z" fill="url(#cloth)"/>
+  <ellipse cx="39" cy="111" rx="13" ry="8" fill="var(--fur-dark)"/><ellipse cx="89" cy="111" rx="13" ry="8" fill="var(--fur-dark)"/>
+  <ellipse cx="64" cy="54" rx="28" ry="29" fill="url(#fur)"/><ellipse cx="64" cy="54" rx="28" ry="29" fill="url(#shine)"/>
+  <path d="M41 25Q64 8 87 25L83 36H45Z" fill="url(#cap)" stroke="#967448" stroke-width="1.5"/>
+  <path d="M45 31H83" stroke="#967448" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M58 84H70V108H58Z" fill="#f3dfb8" opacity=".8"/>
+ </g>
+</defs>
+<!-- 1 worm -->
+<g filter="url(#shadow)">
+ <path d="M17 96Q14 75 33 70Q49 65 54 80Q60 96 75 87Q95 76 108 92Q118 107 97 114Q78 122 61 108Q44 123 26 112Q17 107 17 96Z" fill="#78bf9e"/>
+ <path d="M17 96Q14 75 33 70Q49 65 54 80Q60 96 75 87Q95 76 108 92Q118 107 97 114Q78 122 61 108Q44 123 26 112Q17 107 17 96Z" fill="url(#shine)"/>
+ <path d="M39 78q-3 12 7 19m15-8q-2 12 8 18m14-18q-1 10 8 14" stroke="#438d6d" stroke-width="2.5" fill="none"/>
+ <ellipse cx="35" cy="48" rx="22" ry="24" fill="#9ad1b7"/><ellipse cx="35" cy="48" rx="22" ry="24" fill="url(#shine)"/>
+ <path d="M14 30q21-17 42 0l-3 9H17Z" fill="url(#cap)" stroke="#967448" stroke-width="1.5"/><path d="M18 34H52" stroke="#967448" stroke-width="2" stroke-dasharray="3 3"/>
+ <path d="M18 70q17 7 34 0" stroke="#e8d2a4" stroke-width="5" stroke-linecap="round"/>
+</g>
+<!-- 2 black bear -->
+<g transform="translate(128 0)" filter="url(#shadow)" style="--fur:#28272d;--fur-dark:#111116;--robe:#0d4937;--robe-light:#267a59">
+ <circle cx="40" cy="38" r="14" fill="#18171c"/><circle cx="88" cy="38" r="14" fill="#18171c"/>
+ <use href="#base"/>
+</g>
+<!-- 3 black goat -->
+<g transform="translate(256 0)" filter="url(#shadow)" style="--fur:#25252a;--fur-dark:#101014;--robe:#e6d3ad;--robe-light:#fff1d5">
+ <path d="M44 38Q17 8 35 4Q51 2 56 34M84 34Q89 2 105 4Q123 8 84 38" fill="none" stroke="#b48b56" stroke-width="7" stroke-linecap="round"/>
+ <path d="M38 43Q14 26 8 51Q15 65 40 62M90 43Q114 26 120 51Q113 65 88 62" fill="#18181d"/>
+ <use href="#base"/>
+</g>
+<!-- 4 falcon -->
+<g transform="translate(384 0)" filter="url(#shadow)" style="--fur:#a9784b;--fur-dark:#684326;--robe:#0e4b38;--robe-light:#2d8060">
+ <path d="M38 50Q6 39 10 83Q19 99 43 84M90 50Q122 39 118 83Q109 99 85 84" fill="#8a5b37"/>
+ <use href="#base"/>
+ <path d="M47 86Q64 100 81 86" stroke="#d7b77d" stroke-width="2" fill="none"/>
+</g>
+<!-- 5 wolf -->
+<g transform="translate(0 128)" filter="url(#shadow)" style="--fur:#9ca2aa;--fur-dark:#656c75;--robe:#fff0d3;--robe-light:#fff9ed">
+ <path d="M38 41L32 8Q48 12 56 36M72 36Q80 12 96 8L90 41" fill="#737b85" stroke="#59616b" stroke-width="2"/>
+ <path d="M21 98Q3 88 9 72Q24 77 30 92" fill="#777e88"/>
+ <use href="#base"/>
+</g>
+<!-- 6 ram -->
+<g transform="translate(128 128)" filter="url(#shadow)" style="--fur:#bd8959;--fur-dark:#835431;--robe:#0d4937;--robe-light:#267a59">
+ <path d="M40 53Q5 55 17 22Q27 3 45 30M88 53Q123 55 111 22Q101 3 83 30" fill="none" stroke="#bd8959" stroke-width="13" stroke-linecap="round"/>
+ <use href="#base"/>
+</g>
+<!-- 7 camel -->
+<g transform="translate(256 128)" filter="url(#shadow)" style="--fur:#d6a56b;--fur-dark:#9b6b3e;--robe:#fff0d3;--robe-light:#fff9ed">
+ <path d="M31 78Q20 57 37 44Q46 35 46 23Q56 8 65 28Q76 8 87 25Q92 40 101 49Q111 64 97 81L95 114H30Z" fill="#b9804c"/>
+ <use href="#base"/>
+</g>
+<!-- 8 horse -->
+<g transform="translate(384 128)" filter="url(#shadow)" style="--fur:#9a542f;--fur-dark:#5c2c1a;--robe:#fff0d3;--robe-light:#fff9ed">
+ <path d="M40 40Q18 14 35 7Q52 4 57 34L80 35Q102 12 112 32Q117 51 92 64" fill="#4e2d25"/>
+ <path d="M40 40L33 8Q48 11 57 35M71 35Q81 11 96 8L89 40" fill="#9a542f"/>
+ <use href="#base"/>
+</g>
+<!-- 9 snow leopard -->
+<g transform="translate(0 256)" filter="url(#shadow)" style="--fur:#e8e4dc;--fur-dark:#aaa49a;--robe:#0d4937;--robe-light:#267a59">
+ <path d="M39 40L33 12Q47 11 56 35M72 35Q81 11 95 12L89 40" fill="#d2cfc8"/>
+ <path d="M95 96Q121 82 115 108Q107 120 94 109" fill="none" stroke="#d2cfc8" stroke-width="10" stroke-linecap="round"/>
+ <use href="#base"/>
+ <g fill="#89857f"><circle cx="42" cy="48" r="2"/><circle cx="83" cy="49" r="2.2"/><circle cx="48" cy="66" r="2"/><circle cx="78" cy="67" r="2.1"/><circle cx="34" cy="62" r="1.8"/><circle cx="93" cy="62" r="1.8"/></g>
+</g>
+<!-- 10 fox -->
+<g transform="translate(128 256)" filter="url(#shadow)" style="--fur:#e98a3e;--fur-dark:#a84b20;--robe:#0d4937;--robe-light:#267a59">
+ <path d="M39 42L25 7Q47 12 57 37M71 37Q81 12 103 7L89 42" fill="#e98a3e"/>
+ <path d="M99 100Q123 82 117 111Q107 123 96 111" fill="none" stroke="#d66b32" stroke-width="12" stroke-linecap="round"/>
+ <use href="#base"/>
+</g>
+<!-- 11 raccoon -->
+<g transform="translate(256 256)" filter="url(#shadow)" style="--fur:#9da1a7;--fur-dark:#5b626c;--robe:#fff0d3;--robe-light:#fff9ed">
+ <path d="M39 42L33 12Q47 11 56 35M72 35Q81 11 95 12L89 42" fill="#777d85"/>
+ <path d="M92 96Q120 83 115 108Q107 121 92 110" fill="none" stroke="#656c75" stroke-width="10" stroke-linecap="round"/>
+ <path d="M99 94l10 5m-13 3 11 5m-14 3 10 5" stroke="#e4dfd6" stroke-width="3.5"/>
+ <use href="#base"/>
+</g>
+</svg>
